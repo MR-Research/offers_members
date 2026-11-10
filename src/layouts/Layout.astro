@@ -1,0 +1,33 @@
+---
+import 'bootstrap/dist/css/bootstrap.css';
+import {Container, Row} from 'react-bootstrap';
+import './Layout.css';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Ofertas</title>
+		<slot name="topBarWidget" />
+	</head>
+	<body class="my-md-4">
+		<Container>
+			<Row>
+				<slot name="userInfoWidget" />
+			</Row>
+			
+		</Container>
+		<Container>	
+			<Row>
+				<slot name="testWidget" />
+			</Row>		
+		</Container>
+	</body>
+	<slot name="bottomBarWidget" />
+</html>
+
+<script>
+	import 'bootstrap/dist/js/bootstrap'
+</script>

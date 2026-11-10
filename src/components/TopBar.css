@@ -1,0 +1,10 @@
+.sticky-top {
+position: fixed;
+    width: 100%;
+    top: 0;
+}
+.dropdown-menu[data-bs-popper] {
+    left: 1em !important;
+    height: 200px;
+    overflow-y: scroll;
+}

@@ -1,0 +1,29 @@
+---
+export const prerender = false; // Not needed in 'server' mode
+import Layout from '../../layouts/Layout.astro';
+import ProductsGrid from '../../components/ProductsGrid';
+import UserWidget from '../../components/UserWidget';
+import TopBar from '../../components/TopBar';
+import BottomBar from '../../components/BottomBar';
+
+const data = Astro.locals;
+if (data.Error) {
+  return Astro.rewrite("/404");
+}
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+<Layout>
+      <div slot="topBarWidget">
+        <TopBar dataParams={data.productDealData} client:load />
+      </div>
+      <div slot="testWidget">
+        <ProductsGrid dataParams={data.productDealData} client:load/>
+      </div>
+      <div slot="userInfoWidget">
+        <UserWidget dataParams={data.productDealData} client:load />
+      </div>
+      <div slot="bottomBarWidget">
+        <BottomBar dataParams={data.productDealData} client:load/>
+      </div>
+</Layout>

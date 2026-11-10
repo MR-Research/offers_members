@@ -1,0 +1,845 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model FM_Lista_Ofertas {
+  Cve_Compa_ia             Int       @map("Cve_Compañia") @db.SmallInt
+  Folio                    Int
+  Cve_Sucursal             Int       @db.SmallInt
+  Cve_Lista_Precio         Int       @db.SmallInt
+  Cve_Producto             String    @db.VarChar(14)
+  Cve_Presentacion         String    @db.VarChar(2)
+  Porc_Descuento           Decimal   @db.Decimal(18, 2)
+  Precio_Oferta            Decimal?  @default(0, map: "DF_FM_Lista_Ofertas_Precio_Oferta") @db.Decimal(19, 2)
+  Unidades_Cobrar          Int?      @default(1, map: "DF_FM_Lista_Ofertas_Unidades_Cobrar") @db.SmallInt
+  Unidades_Gratis          Int?      @default(0, map: "DF_FM_Lista_Ofertas_Unidades_Gratis") @db.SmallInt
+  Cantidad_Minima_Compra   Int?      @default(0, map: "DF_FM_Lista_Ofertas_Cantidad_Minima_Compra") @db.SmallInt
+  Productos_Gratis_Iguales String?   @default("", map: "DF_FM_Lista_Ofertas_Productos_Gratis_Iguales") @db.Char(250)
+  Cve_Producto_Gratis      String?   @default("", map: "DF_FM_Lista_Ofertas_Cve_Producto_Gratis") @db.VarChar(14)
+  Cve_Presentacion_Gratis  String?   @default("", map: "DF_FM_Lista_Ofertas_Cve_Presentacion_Gratis") @db.VarChar(2)
+  Fecha_Inicio_Oferta      DateTime? @db.DateTime
+  Hora_Inicio              Int?      @default(0, map: "DF_FM_Lista_Ofertas_Hora_Inicio") @db.SmallInt
+  Fecha_Fin_Oferta         DateTime? @db.DateTime
+  Hora_Termino             Int?      @default(0, map: "DF_FM_Lista_Ofertas_Hora_Termino") @db.SmallInt
+  Fecha_Cambio_Precio      DateTime? @db.DateTime
+  Status                   String?   @db.Char(2)
+  Observaciones            String?   @db.VarChar(70)
+  Cve_Familia              String?   @db.VarChar(50)
+  Cve_Subfamilia           String?   @db.VarChar(50)
+  OfertaUnidad             Int?      @default(0, map: "DF_FM_Lista_Ofertas_OfertaUnidad")
+  condicion                Int?      @default(0, map: "DF_FM_Lista_Ofertas_condicion")
+  Combo                    Float?    @default(0, map: "DF_FM_Lista_Ofertas_Combo")
+  cupon                    Float?    @default(0, map: "DF_FM_Lista_Ofertas_cupon")
+  Precio_Normal            Decimal   @default(0, map: "DF__FM_Lista___Preci__66603565") @db.Decimal(19, 2)
+  PrecioMinimo             Decimal?  @default(0, map: "DF_FM_Lista_Ofertas_PrecioMinimo") @db.Decimal(19, 2)
+  Cve_Proveedor            String?   @db.VarChar(10)
+  Aporta                   Decimal   @default(0, map: "DF__FM_Lista___Aport__68487DD7") @db.Decimal(8, 2)
+  Cve_Usuario              String    @default("", map: "DF__FM_Lista___Cve_U__693CA210") @db.VarChar(10)
+  CostoProm                Decimal   @default(0, map: "DF__FM_Lista___Costo__6A30C649") @db.Decimal(18, 2)
+  No_Acepta_Comision       String?   @default("", map: "DF__FM_Lista___No_Ac__6B24EA82") @db.VarChar(1)
+  Aplica_Super             String?   @default("N", map: "DF__FM_Lista___Aplic__6C190EBB") @db.VarChar(1)
+
+  @@id([Cve_Compa_ia, Folio, Cve_Sucursal, Cve_Lista_Precio, Cve_Producto, Cve_Presentacion], map: "PK_FM_Lista_Ofertas")
+}
+
+model FT_Remisiones_C {
+  Cve_Compa_ia       Int       @map("Cve_Compañia") @db.SmallInt
+  Cve_Sucursal       Int       @db.SmallInt
+  Cve_Almacen        String    @db.VarChar(10)
+  Cve_Movimiento     String    @db.VarChar(3)
+  Cve_Folio          Int
+  Computadora        String    @db.VarChar(20)
+  Cve_Cliente        String?   @db.VarChar(10)
+  Cve_Caja           Int       @db.SmallInt
+  Fecha_Documento    DateTime  @db.DateTime
+  Importe_bruto      Float?
+  Importe_Descuento  Float?    @default(0, map: "DF_FT_Remisiones_C_Importe_Descuento")
+  Importe_Subtotal   Float?
+  Importe_Iva        Float?
+  Importe_Iep        Float?
+  Importe_Neto       Float?
+  Costo              Float?
+  Cve_Moneda         String?   @db.VarChar(10)
+  Tipo_Cambio        Float?
+  Status             String?   @db.Char(2)
+  Fecha_Cancelacion  DateTime? @db.DateTime
+  Cve_Usuario        String?   @db.VarChar(10)
+  Hora_Compra        String?   @db.VarChar(8)
+  Folio_Factura      Int       @default(0, map: "DF_FT_Remisiones_C_Folio_Factura")
+  Mes                Int?      @default(0, map: "DF_FT_Remisiones_C_Mes_1")
+  Agno               Int?      @default(0, map: "DF_FT_Remisiones_C_Agno_1")
+  Folio_Factura_Rem  String?   @default("", map: "DF__FT_REMISI__Folio__1A8026D4") @db.VarChar(100)
+  Serie_CFD          String?   @default("00000", map: "DF__FT_REMISI__Serie__1B744B0D") @db.VarChar(5)
+  Cve_Caja_Origen    Int?      @default(0, map: "DF__FT_Remisi__Cve_C__71C77F51") @db.SmallInt
+  Tipo_Remision      String?   @default("R", map: "DF__FT_Remisi__Tipo___72BBA38A") @db.Char(1)
+  CFD                String?   @default("N", map: "DF_FT_Remisiones_C_CFD") @db.VarChar(1)
+  Rappi              String    @default("N", map: "DF_FT_Remisiones_C_Rappi") @db.VarChar(1)
+  ReferenciaRappi    String    @default("", map: "DF_FT_Remisiones_C_ReferenciaRappi") @db.VarChar(20)
+  Modo               String    @default("", map: "DF_FT_Remisiones_C_Modo") @db.VarChar(1)
+  Pedido             Int?      @default(0, map: "DF_FT_Remisiones_C_Pedido")
+  Movimiento_Factura String    @default("", map: "DF_FT_Remisiones_C_Movimiento_Factura") @db.VarChar(3)
+  PedidoAPP          Int?
+
+  @@id([Cve_Compa_ia, Cve_Sucursal, Cve_Almacen, Cve_Movimiento, Cve_Folio, Computadora, Cve_Caja, Fecha_Documento], map: "PK_FT_Remisiones_C")
+}
+
+model FT_Remisiones_D {
+  Cve_Compa_ia             Int       @map("Cve_Compañia") @db.SmallInt
+  Cve_Sucursal             Int       @db.SmallInt
+  Cve_Almacen              String    @db.VarChar(10)
+  Cve_Movimiento           String    @db.VarChar(3)
+  Cve_Folio                Int
+  Computadora              String    @db.VarChar(20)
+  Cve_Producto             String    @db.VarChar(14)
+  Cve_Presentacion         String    @db.VarChar(2)
+  Cve_Partida              Int       @db.SmallInt
+  Cve_Grupo_Precio         String?   @db.VarChar(10)
+  Cantidad                 Float?
+  Precio                   Float?
+  Importe_Subtotal         Float?
+  Porcentaje_Iva           Float?
+  Porcentaje_Iep           Float?
+  Importe_Neto             Float?
+  Status                   String?   @db.VarChar(2)
+  No_Tri                   Int?      @db.SmallInt
+  No_Six                   Int?      @db.SmallInt
+  No_Exhibidor             Int?      @db.SmallInt
+  No_Medias                Int?      @db.SmallInt
+  No_Cajas                 Int?      @db.SmallInt
+  Precio_Caja              Float?
+  Cantidad_Devuelta        Float?    @default(0, map: "DF_FT_Remisiones_D_Cantidad_Devuelta")
+  TotalDescuentos          Float?    @default(0, map: "DF_FT_Remisiones_D_TotalDescuentos_1")
+  Cont_Caja                Int?      @default(0, map: "DF_FT_Remisiones_D_Cont_Caja") @db.SmallInt
+  Precio_Tri               Float?    @default(0, map: "DF_FT_Remisiones_D_Precio_Tri_1")
+  Precio_Six               Float?    @default(0, map: "DF_FT_Remisiones_D_Precio_Six_1")
+  Precio_Media             Float?    @default(0, map: "DF_FT_Remisiones_D_Precio_Media_1")
+  Precio_Exhibidor         Float?
+  Cont_Exhibidor           Int?      @db.SmallInt
+  Peso                     Float?    @default(0, map: "DF_FT_Remisiones_D_Peso_1")
+  Tecleado                 String?   @db.Char(1)
+  Fecha_documento          DateTime? @db.DateTime
+  Codigo_Barras            String?   @db.VarChar(20)
+  Importe_FPGC_Cajetilla   Decimal?  @default(0, map: "DF__FT_REMISI__Impor__0D262BB6") @db.Decimal(18, 2)
+  Cigarros_Por_Cajetilla   Int?      @default(0, map: "DF__FT_REMISI__Cigar__0E1A4FEF") @db.SmallInt
+  Costo_Promedio           Decimal?  @default(0, map: "DF__FT_REMISI__Costo__0F0E7428") @db.Decimal(18, 4)
+  Costo_Ultima_Compra      Decimal?  @default(0, map: "DF__FT_REMISI__Costo__10029861") @db.Decimal(18, 4)
+  Costo_Promedio_Oper      Decimal?  @default(0, map: "DF__FT_REMISI__Costo__10F6BC9A") @db.Decimal(18, 4)
+  Costo_Ultima_Compra_Oper Decimal?  @default(0, map: "DF__FT_REMISI__Costo__11EAE0D3") @db.Decimal(18, 4)
+  Folio_Factura_Rem        Int?      @default(0, map: "DF__FT_REMISI__Folio__1C686F46")
+  Serie_CFD                String?   @default("00000", map: "DF__FT_REMISI__Serie__1D5C937F") @db.VarChar(5)
+  Cve_Caja                 Int       @default(0, map: "DF__FT_Remisi__Cve_C__06C29C37") @db.SmallInt
+  Partida_Factura_Rem      Int       @default(0, map: "DF__FT_Remisi__Parti__07B6C070")
+  Importe_Iva              Float     @default(0, map: "DF__FT_Remisi__Impor__08AAE4A9")
+  Importe_IEPS             Float?    @default(0, map: "DF__FT_Remisi__Impor__099F08E2")
+  Folio                    Int?
+  Dscto_Monedero           Decimal?  @db.Decimal(18, 2)
+  Importe_Monedero         Decimal?  @db.Decimal(18, 2)
+  Dscto_Monedero_VALEMAS   Decimal?  @default(0, map: "DF__FT_Remisi__Dscto__0A932D1B") @db.Decimal(18, 2)
+  Importe_Monedero_VALEMAS Decimal?  @default(0, map: "DF__FT_Remisi__Impor__0B875154") @db.Decimal(18, 2)
+  Folio_Dscto              Int?      @default(0, map: "DF__FT_Remisi__Folio__0C7B758D")
+  Porc_Dscto_Empleado      Decimal?  @default(0, map: "DF__FT_Remisi__Porc___0D6F99C6") @db.Decimal(18, 2)
+  Importe_Dscto_Empleado   Decimal?  @default(0, map: "DF__FT_Remisi__Impor__0E63BDFF") @db.Decimal(18, 2)
+  FolioHorecas             Int?      @default(0, map: "DF__FT_Remisi__Folio__0F57E238")
+  Importe_Horecas          Decimal?  @default(0, map: "DF__FT_Remisi__Impor__104C0671") @db.Decimal(18, 2)
+  FolioLealtad             Int?      @default(0, map: "DF__FT_Remisi__Folio__11402AAA")
+  Importe_Lealtad          Decimal?  @default(0, map: "DF__FT_Remisi__Impor__12344EE3") @db.Decimal(18, 2)
+  FolioCanacintra          Int?      @default(0, map: "DF_FT_Remisiones_D_FolioCanacintra")
+  Dscto_Canacintra         Decimal?  @default(0, map: "DF_FT_Remisiones_D_Dscto_Canacintra") @db.Decimal(18, 2)
+  Importe_Canacintra       Decimal?  @default(0, map: "DF_FT_Remisiones_D_Importe_Canacintra") @db.Decimal(18, 2)
+  FolioSiempreAhorro       Int?      @default(0, map: "DF__FT_Remisi__Folio__1604DFC7")
+  Precio_SiempreAhorro     Float?    @default(0, map: "DF__FT_Remisi__Preci__16F90400")
+  Cantidad_SiempreAhorro   Int?      @default(0, map: "DF__FT_Remisi__Canti__17ED2839")
+  ComisionServicio         Float     @default(0, map: "DF_FT_Remisiones_D_ComisionServicio")
+  ClaveServicio            Int       @default(0, map: "DF_FT_Remisiones_D_ClaveServicio") @db.SmallInt
+  PrecioNormal             Float     @default(0, map: "DF_FT_Remisiones_D_PrecioNormal")
+  FolioPromocion           Int       @default(0, map: "DF_FT_Remisiones_D_FolioPromocion")
+  FolioOferta              Int       @default(0, map: "DF_FT_Remisiones_D_FolioOferta")
+  PrecioVenta              Float?    @default(0, map: "DF_FT_Remisiones_D_PrecioVenta")
+  Aportar                  Decimal?  @default(0, map: "DF_FT_Remisiones_D_Aportar") @db.Decimal(18, 2)
+  PorcentajeClubPrecios    Decimal?  @db.Decimal(10, 2)
+  ImporteClubPrecios       Decimal?  @db.Decimal(18, 4)
+  Descuento_ClubPrecios    Decimal?  @db.Decimal(18, 4)
+  DescuentoAcentoValedor   Decimal?  @default(0, map: "DF_FT_Remisiones_D_DescuentoAcentoValedor") @db.Decimal(18, 4)
+  Modo                     String    @default("", map: "DF_FT_Remisiones_D_Modo") @db.VarChar(1)
+  DescuentoCuponNestle     Decimal?  @db.Decimal(18, 4)
+  CuponPromocion           String    @default("", map: "DF_FT_Remisiones_D_Cupon") @db.VarChar(50)
+  Folio_Cercania           Int       @default(0, map: "DF_FT_Remisiones_D_Folio_Cercania")
+  PorcentajeCercania       Decimal   @default(0, map: "DF_FT_Remisiones_D_PorcentajeCercania") @db.Decimal(18, 4)
+  Importe_Cercania         Decimal   @default(0, map: "DF_FT_Remisiones_D_Importe_Cercania") @db.Decimal(18, 4)
+  Pago_Cercania            Decimal   @default(0, map: "DF_FT_Remisiones_D_Pago_Cercania") @db.Decimal(18, 4)
+  CuponEcommerce           Decimal?  @default(0, map: "DF__FT_Remisi__Cupon__282DF8C2") @db.Decimal(18, 4)
+
+  @@id([Cve_Compa_ia, Cve_Sucursal, Cve_Almacen, Cve_Movimiento, Cve_Folio, Computadora, Cve_Producto, Cve_Presentacion, Cve_Partida], map: "PK_FT_Remisiones_D")
+}
+
+model FT_TEMP_TOTAL_PRODUCTOS {
+  Cve_Compa_ia                Int      @map("Cve_Compañia") @db.SmallInt
+  Cve_Sucursal                Int      @db.SmallInt
+  NombreCaja                  String   @db.VarChar(50)
+  Cve_Producto                String   @db.VarChar(14)
+  Cve_Presentacion            String   @db.VarChar(2)
+  Remision                    Int
+  Partida                     Int      @db.SmallInt
+  Descripcion                 String?  @db.VarChar(200)
+  Cve_Grupo_Precio            String?  @db.VarChar(10)
+  Porc_Iva                    Float?
+  Porcentaje_Iep              Float?
+  Precio_Pieza                Float?
+  PrecioOferta                Float?
+  Oferta_Unidades_Cobrar      Int?     @db.SmallInt
+  Oferta_Unidades_Gratis      Int?     @db.SmallInt
+  Unidades_Promocion          Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Unidades_Promocion") @db.SmallInt
+  Precio_Tri                  Float?
+  Precio_Six                  Float?
+  Precio_Media                Float?
+  Precio_Cuatro               Float?   @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NEW_Precio_Cuatro")
+  Precio_Cinco                Float?   @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NEW_Precio_Cinco")
+  Precio_Caja                 Float?
+  Precio_Exhibidor            Float?
+  Cont_Tri                    Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NEW_Cont_Tri") @db.SmallInt
+  Cont_Six                    Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NEW_Cont_Six") @db.SmallInt
+  Cont_Med                    Int?     @db.SmallInt
+  Cont_Cuatro                 Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NEW_Cont_Cuatro") @db.SmallInt
+  Cont_Cinco                  Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NEW_Cont_Cinco") @db.SmallInt
+  Cont_Caja                   Int?     @db.SmallInt
+  Cont_Exhibidor              Int?     @db.SmallInt
+  TotalPiezas                 Float?
+  PiezasRestantes             Float?
+  PiezasRestantes_Prom        Float?   @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_PiezasRestantes_Prom")
+  Gratis                      Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NEW_Gratis") @db.SmallInt
+  Precio                      Float?
+  Presen_a_Afectar            String?  @db.VarChar(2)
+  No_Tri                      Int?     @db.SmallInt
+  No_Six                      Int?     @db.SmallInt
+  No_Medias                   Int?     @db.SmallInt
+  No_Cuatros                  Int?     @db.SmallInt
+  No_Cincos                   Int?     @db.SmallInt
+  No_Cajas                    Int?     @db.SmallInt
+  No_Exhibidor                Int?     @db.SmallInt
+  TotalDescuentos             Float?   @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NEW_TotalDescuentos")
+  Status                      String?  @db.VarChar(2)
+  CodigoBarras                String?  @db.VarChar(30)
+  Bascula                     String?  @db.Char(1)
+  Clave_Autorizaci_n          String?  @map("Clave_Autorización") @db.VarChar(8)
+  Importe_FPGC_Cajetilla      Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Importe_FPGC_Cajetilla") @db.Decimal(18, 2)
+  Cigarros_Por_Cajetilla      Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Cigarros_Por_Cajetilla") @db.SmallInt
+  Costo_Promedio              Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Costo_Promedio_1") @db.Decimal(18, 4)
+  Costo_Ultima_Compra         Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Costo_Ultima_Compra_1") @db.Decimal(18, 4)
+  Costo_Promedio_Oper         Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Costo_Promedio_Oper_1") @db.Decimal(18, 4)
+  Costo_Ultima_Compra_Oper    Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Costo_Ultima_Compra_Oper_1") @db.Decimal(18, 4)
+  Comision                    Float?   @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Comision_1")
+  TipoOferta                  Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_TipoOferta_1")
+  Combo                       Float?   @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Combo")
+  cupon                       Float?   @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_cupon")
+  Contador_Prom               String?  @default("000000", map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Contador_Prom") @db.VarChar(10)
+  Cve_Grupo_Prom              Int?
+  Cve_Folio_Prom              Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Cve_Folio_Prom")
+  Unidades_ClubPrecios        Int      @default(0, map: "DF__FT_TEMP_T__Unida__3E1D39E1") @db.SmallInt
+  Cve_Folio_ClubPrecios_Caja  Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Cve_Folio_ClubPrecios_Caja")
+  No_Cajas_ClubPrecios        Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_No_Cajas_ClubPrecios") @db.Decimal(18, 2)
+  Precio_Caja_ClubPrecios     Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_PrecioClub") @db.Decimal(18, 2)
+  Dscto_Monedero_Caja         Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Dscto_Monedero_Caja") @db.Decimal(18, 2)
+  Cve_Folio_ClubPrecios_Exh   Int?     @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Cve_Folio_ClubPrecios_Exh")
+  No_Exhibidor_ClubPrecios    Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_No_Exhibidor_ClubPrecios") @db.Decimal(18, 2)
+  Precio_Exh_ClubPrecios      Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Precio_Exh_ClubPrecios") @db.Decimal(18, 2)
+  TotalDescuentos_ClubPrecios Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_TotalDescuentos_ClubPrecios") @db.Decimal(18, 2)
+  Dscto_Monedero_Exh          Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Dscto_Monedero_Exh") @db.Decimal(18, 2)
+  Cve_Cliente                 String?  @default("", map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Cve_Cliente") @db.VarChar(20)
+  NoTarjeta_ClubPrecio        String?  @default("", map: "DF_FT_TEMP_TOTAL_PRODUCTOS_NoTarjeta_ClubPrecio") @db.VarChar(20)
+  Porc_Dscto_Super            Decimal? @default(0, map: "DF__FT_TEMP_T__Porc___498EEC8D") @db.Decimal(18, 2)
+  Importe_Dscto_Super         Decimal? @default(0, map: "DF__FT_TEMP_T__Impor__4A8310C6") @db.Decimal(18, 2)
+  Porc_Monedero_Vale          Decimal? @default(0, map: "DF__FT_TEMP_T__Porc___4B7734FF") @db.Decimal(18, 2)
+  Importe_Monedero_Vale       Decimal? @default(0, map: "DF__FT_TEMP_T__Impor__4C6B5938") @db.Decimal(18, 2)
+  Folio_Dscto                 Int?     @default(0, map: "DF__FT_TEMP_T__Folio__4D5F7D71")
+  Porc_Dscto_Empleado         Decimal? @default(0, map: "DF__FT_TEMP_T__Porc___4E53A1AA") @db.Decimal(18, 2)
+  Importe_Dscto_Empleado      Decimal  @default(0, map: "DF__FT_TEMP_T__Impor__4F47C5E3") @db.Decimal(18, 2)
+  Cve_Cliente_ClubPrecios     String?  @default("", map: "DF__FT_TEMP_T__Cve_C__503BEA1C") @db.VarChar(20)
+  No_Tarjeta_ClubPrecios      String?  @default("", map: "DF__FT_TEMP_T__No_Ta__51300E55") @db.VarChar(20)
+  PrecioNormal                Float    @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_PrecioNormal")
+  FolioOferta                 Int      @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_FolioOferta")
+  DescuentoPromocion          Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_DescuentoPromocion") @db.Decimal(18, 4)
+  PrecioPromocion             Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_PrecioPromocion") @db.Decimal(18, 4)
+  PorcentajeClubPrecios       Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_PorcentajeClubPrecios") @db.Decimal(5, 2)
+  PagoClubPrecios             Decimal? @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_PagoClubPrecios") @db.Decimal(18, 4)
+  Tipo_Descuento              String   @default("N", map: "DF__FT_TEMP_T__Tipo___57DD0BE4") @db.Char(1)
+  Pedido                      Int      @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Pedido")
+  Caja                        Int      @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Caja") @db.SmallInt
+  FormasVenta                 String   @default("S", map: "DF_FT_TEMP_TOTAL_PRODUCTOS_FormasVenta") @db.VarChar(1)
+  Abonar                      String   @default("S", map: "DF_FT_TEMP_TOTAL_PRODUCTOS_Abonar") @db.VarChar(2)
+  AbonoClubPrecio             Decimal  @default(0, map: "DF_FT_TEMP_TOTAL_PRODUCTOS_AbonoClubPrecio") @db.Decimal(18, 4)
+  cve_oferta_ia               String?  @db.VarChar(10)
+  cve_campa_a_ia              String?  @map("cve_campaña_ia") @db.VarChar(10)
+  con_campa_a                 Int?     @map("con_campaña") @db.SmallInt
+
+  @@id([Cve_Compa_ia, Cve_Sucursal, NombreCaja, Cve_Producto, Cve_Presentacion, Remision, Partida], map: "PK_FT_TEMP_TOTAL_PRODUCTOS_NEW")
+}
+
+model GC_Almacenes {
+  Cve_Compa_ia              Int                  @map("Cve_Compañia") @db.SmallInt
+  Cve_Sucursal              Int                  @db.SmallInt
+  Cve_Almacen               String               @db.VarChar(10)
+  Cve_Tipo_Almacen          String?              @db.VarChar(10)
+  Descripcion               String?              @db.VarChar(50)
+  Calle_No                  String?              @db.VarChar(50)
+  Entre_Calles              String?              @db.VarChar(50)
+  Colonia                   String?              @db.VarChar(50)
+  Del_Municipio             String?              @db.VarChar(50)
+  CP                        String?              @db.Char(5)
+  Cve_Poblacion             Int?                 @db.SmallInt
+  Telefono                  String?              @db.VarChar(20)
+  Fax                       String?              @db.VarChar(20)
+  Responsable               String?              @db.VarChar(50)
+  Puede_Comprar             String?              @db.Char(1)
+  Compras_Locales           String?              @db.Char(1)
+  Compras_En                String?              @db.VarChar(2)
+  Mostrar_Inventario_En     String?              @db.VarChar(2)
+  Dias_Venta_Al_Mes         Int?                 @db.SmallInt
+  Convertir_Entradas_A      String?              @db.VarChar(2)
+  Status                    String?              @db.Char(2)
+  Sucursal_Surtido          Int?                 @db.SmallInt
+  Almacen_Surtido           String?              @db.VarChar(10)
+  Convertir_Claves_Maestras String?              @db.Char(1)
+  Convierte_Pzas_May        Int?                 @db.SmallInt
+  IN_Existencias_Alm        IN_Existencias_Alm[]
+
+  @@id([Cve_Compa_ia, Cve_Sucursal, Cve_Almacen], map: "PK_GC_Almacenes")
+}
+
+model GC_Matriz_Impuesto_Proveedor {
+  Cve_Compa_ia           Int    @map("Cve_Compañia") @db.SmallInt
+  Cve_Impuesto_Proveedor String @db.VarChar(10)
+  Cve_Impuesto_Producto  String @db.VarChar(50)
+  Porc_Impuesto          Float
+
+  @@id([Cve_Compa_ia, Cve_Impuesto_Proveedor, Cve_Impuesto_Producto], map: "PK_GC_Matriz_Impuesto_Proveedor")
+}
+
+model GC_Matriz_Impuestos {
+  Cve_Compa_ia          Int     @map("Cve_Compañia") @db.SmallInt
+  Cve_Impuesto_Cliente  String  @db.VarChar(10)
+  Cve_Impuesto_Producto String  @db.VarChar(10)
+  Porc_Impuesto         Float
+  Status                String? @db.VarChar(2)
+  Descripcion_Impuestos String? @db.VarChar(100)
+
+  @@id([Cve_Compa_ia, Cve_Impuesto_Cliente, Cve_Impuesto_Producto], map: "PK_GC_Matriz_Impuestos")
+}
+
+model GR_ClubPrecios {
+  Cve_Compa_ia          Int       @map("Cve_Compañia") @db.SmallInt
+  Cve_Cliente           String    @db.VarChar(8)
+  NoTarjeta             String    @db.VarChar(50)
+  Nombre                String?   @db.VarChar(80)
+  A_Paterno             String?   @db.VarChar(80)
+  A_Materno             String?   @db.VarChar(80)
+  CodigoPostal          String?   @db.VarChar(20)
+  Correo                String?   @db.VarChar(100)
+  Saldo                 Float?    @db.Money
+  Fecha_Alta            DateTime? @db.DateTime
+  Fecha_Vencimiento     DateTime? @db.DateTime
+  Fecha_Ult_Modif       DateTime? @db.DateTime
+  Bloquear              String    @db.VarChar(1)
+  Cve_Sucursal          Int?      @db.SmallInt
+  Cve_Giro              Int       @db.SmallInt
+  Telefono              String    @db.VarChar(50)
+  Usuario               String    @db.VarChar(10)
+  Fecha                 DateTime? @db.DateTime
+  Hora                  String?   @db.VarChar(8)
+  TelefonoFijo          String?   @db.VarChar(50)
+  Genero                String?   @db.VarChar(1)
+  FechaNacimiento       DateTime? @db.DateTime
+  RFC                   String    @db.VarChar(20)
+  RazonSocial           String    @db.VarChar(250)
+  Direccion             String    @db.VarChar(250)
+  Ciudad                String    @db.VarChar(100)
+  Municipio             String    @db.VarChar(100)
+  Pais                  String    @db.VarChar(100)
+  Negocio               String    @db.VarChar(100)
+  Puesto                String    @db.VarChar(100)
+  NoTarjetaWeb          String?   @db.VarChar(50)
+  Recibe_Noticias_Whats String?   @db.VarChar(4)
+  Actualizar            Int       @db.SmallInt
+  cluster_ia            Int?
+  subcluster_ia         Int?
+
+  @@id([Cve_Compa_ia, Cve_Cliente], map: "PK_GR_ClubPrecios")
+}
+
+model GR_ClubPrecios_EdoCta {
+  Cve_Compa_ia  Int      @map("Cve_Compañia") @db.SmallInt
+  Cve_sucursal  Int      @db.SmallInt
+  Cve_Cliente   String   @db.VarChar(8)
+  Fecha         DateTime @db.DateTime
+  Cargo         Float    @db.Money
+  Abono         Float    @db.Money
+  NoTarjeta     String   @db.VarChar(50)
+  Caja          Int
+  Remision      Int
+  Concepto      String?  @db.VarChar(100)
+  Importe_Venta Decimal  @db.Decimal(18, 4)
+  Saldo         Decimal  @db.Decimal(18, 4)
+  Conexion      String   @db.VarChar(1)
+
+  @@id([Cve_Compa_ia, Cve_sucursal, Fecha, NoTarjeta, Caja, Remision], map: "PK_GR_ClubPrecios_EdoCta")
+}
+
+model IA_ofertas_clusters {
+  Cve_Compa_ia        Int       @map("Cve_Compañia") @db.SmallInt
+  Cve_Campa_a         Int       @map("Cve_Campaña")
+  Cve_Sucursal        Int       @db.SmallInt
+  NoTarjeta           String    @db.VarChar(50)
+  Cve_Lista_Precio    Int       @db.SmallInt
+  Cve_Producto        String    @db.VarChar(14)
+  Cve_Presentacion    String    @db.VarChar(2)
+  Porc_Descuento      Decimal   @db.Decimal(18, 2)
+  Precio_Oferta       Decimal?  @default(0, map: "DF_IA_ofertas_clusters_Precio_Oferta") @db.Decimal(19, 2)
+  Fecha_Inicio_Oferta DateTime? @db.DateTime
+  Fecha_Fin_Oferta    DateTime? @db.DateTime
+  Status              String?   @db.Char(2)
+  Observaciones       String?   @db.VarChar(70)
+  Precio_Normal       Decimal   @default(0, map: "DF__IA_oferta__Preci__1F63A897") @db.Decimal(19, 2)
+  Cve_Cliente         String    @default("", map: "DF__IA_oferta__Cve_C__2057CCD0") @db.VarChar(10)
+  CostoProm           Decimal   @default(0, map: "DF__IA_oferta__Costo__214BF109") @db.Decimal(18, 2)
+  Subcluster          Int?
+
+  @@id([Cve_Compa_ia, Cve_Campa_a, Cve_Sucursal, Cve_Lista_Precio, Cve_Producto, Cve_Presentacion, NoTarjeta], map: "PK_IA_ofertas_clusters")
+}
+
+model IC_Categorias {
+  Cve_Compa_ia  Int     @map("Cve_Compañia") @db.SmallInt
+  Cve_Categoria String  @db.VarChar(10)
+  Descripcion   String? @db.VarChar(50)
+  Status        String? @db.Char(2)
+
+  @@id([Cve_Compa_ia, Cve_Categoria], map: "PK_IC_Categorias")
+}
+
+model IC_Familias {
+  Cve_Compa_ia Int     @map("Cve_Compañia") @db.SmallInt
+  Cve_Familia  String  @db.VarChar(10)
+  Descripcion  String? @db.VarChar(50)
+  Status       String? @db.Char(2)
+
+  @@id([Cve_Compa_ia, Cve_Familia], map: "PK_IC_Familias")
+}
+
+model IM_Imagenes_Productos {
+  Cve_producto String  @id(map: "PK__IM_Image__57E15DE60C4365BD") @db.VarChar(14)
+  Descripcion  String  @db.VarChar(200)
+  URL_Imagen   String  @db.VarChar(100)
+  status       String? @db.VarChar(2)
+}
+
+model IM_Precios_Super {
+  Cve_Compa_ia             Int      @map("Cve_Compañia") @db.SmallInt
+  Cve_Sucursal             Int      @db.SmallInt
+  Cve_Producto             String   @db.VarChar(14)
+  Descripcion              String?  @db.VarChar(200)
+  Cve_Grupo_Precio         String?  @db.VarChar(10)
+  Porc_Iva                 Decimal? @db.Decimal(18, 2)
+  Porc_IEP                 Decimal? @db.Decimal(18, 2)
+  Precio_Pieza             Decimal? @db.Decimal(18, 2)
+  Tipo_Descuento           String?  @db.Char(1)
+  Precio_Tri               Decimal? @db.Decimal(18, 2)
+  Precio_Six               Decimal? @db.Decimal(18, 2)
+  Precio_Media             Decimal? @db.Decimal(18, 2)
+  Precio_Cuatro            Decimal? @db.Decimal(18, 0)
+  Precio_Cinco             Decimal? @db.Decimal(18, 0)
+  Precio_Caja              Decimal? @db.Decimal(18, 2)
+  Precio_Exhibidor         Decimal? @db.Decimal(18, 2)
+  Cont_Tri                 Int?     @db.SmallInt
+  Cont_Six                 Int?     @db.SmallInt
+  Cont_Cuatro              Int?     @db.SmallInt
+  Cont_Cinco               Int?     @db.SmallInt
+  Cont_Caja                Int?     @db.SmallInt
+  Cont_Med                 Int?     @db.SmallInt
+  Cont_Exhibidor           Int?     @db.SmallInt
+  Indicador                String?  @db.Char(1)
+  Porc_Util_Cte            Int?     @db.SmallInt
+  Importe_FPGC_Cajetilla   Decimal? @db.Decimal(18, 0)
+  Cigarros_Por_Cajetilla   Int?     @db.SmallInt
+  Costo_Promedio           Decimal? @db.Decimal(18, 4)
+  Costo_Ultima_Compra      Decimal? @db.Decimal(18, 4)
+  Costo_Promedio_Oper      Decimal? @db.Decimal(18, 4)
+  Costo_Ultima_Compra_Oper Decimal? @db.Decimal(18, 4)
+  Porc_ValeEmp             Decimal  @db.Decimal(18, 2)
+  Obliga_Lote_Cad          String   @db.VarChar(1)
+  CenefaE                  String   @db.VarChar(1)
+  Precio_Paquete           Decimal? @db.Decimal(18, 2)
+
+  @@id([Cve_Compa_ia, Cve_Sucursal, Cve_Producto], map: "PK_IM_Precios_Super")
+}
+
+model IM_Productos_Gral {
+  Cve_Compa_ia                  Int       @map("Cve_Compañia") @db.SmallInt
+  Cve_Producto                  String    @db.VarChar(14)
+  Descripcion                   String?   @db.VarChar(200)
+  Descripcion_Corta             String?   @db.VarChar(15)
+  Cve_Marca                     String?   @db.VarChar(10)
+  Cve_Familia                   String?   @db.VarChar(10)
+  Cve_Subfamilia                String?   @db.VarChar(10)
+  Cve_Categoria                 String?   @db.VarChar(10)
+  Cve_Tipo_Almacen              String?   @db.VarChar(10)
+  Cve_IVA_Producto              String?   @db.VarChar(10)
+  Cve_IEP_Producto              String?   @db.VarChar(10)
+  Cve_Grupo_Precio              String?   @db.VarChar(10)
+  Tipo_Localidad_Compra         String?   @db.Char(1)
+  Precio_Minimo_Venta_Base      Decimal?  @db.Decimal(18, 4)
+  Costo_Promedio                Decimal?  @db.Decimal(18, 4)
+  Costo_Ultima_Compra           Decimal?  @db.Decimal(18, 4)
+  Costo_Promedio_Operativo      Decimal?  @db.Decimal(18, 4)
+  Costo_Ultima_Compra_Operativo Decimal?  @db.Decimal(18, 4)
+  Fecha_Ultima_Compra           DateTime? @db.DateTime
+  Fecha_Ult_Cambio_Precio       DateTime? @db.DateTime
+  Producto_Inventariado         String?   @db.VarChar(2)
+  Status                        String?   @db.VarChar(2)
+  Fecha_Alta                    DateTime? @db.DateTime
+  Dias_Inventario               Int?      @db.SmallInt
+  Fecha_Reactivacion            DateTime? @db.DateTime
+  Bloqueado_Para_Compras        String?   @db.Char(1)
+  Dias_Inventario_Minimo        Int?      @db.SmallInt
+  Dias_Inventario_Maximo        Int?      @db.SmallInt
+  Compra_Automatica             String?   @db.Char(1)
+  Factor_Compra                 Int?      @db.SmallInt
+  Compra_Minima                 Int?      @db.SmallInt
+  RecibeEn                      Int?      @db.SmallInt
+  Porcentaje_FPGC               Decimal?  @db.Decimal(18, 4)
+  Costo_Calculo                 Decimal?  @db.Decimal(18, 4)
+  Porcentaje_Utilidad           Decimal?  @db.Decimal(18, 4)
+  RecibeEnSuc                   Int?      @db.SmallInt
+  Laboratorio                   String?   @db.VarChar(50)
+  PrecioP                       Decimal?  @db.Decimal(28, 2)
+  PrecioF                       Decimal?  @db.Decimal(28, 2)
+  Pres_Med                      String?   @db.VarChar(35)
+  Tipo_Med                      String?   @db.VarChar(35)
+  Cve_SubCategoria              String?   @db.VarChar(10)
+  Cve_ProveedorUC               String?   @db.VarChar(10)
+  Institucional                 String?   @db.VarChar(10)
+  Porc_ValeEmp                  Decimal   @db.Decimal(18, 2)
+  marca_propia                  String    @db.VarChar(1)
+  Gramaje                       String    @db.VarChar(1)
+  Cve_Clasifica                 String    @db.VarChar(10)
+  FormaVentaEXH                 String    @db.VarChar(1)
+  manejo_pmvb_p                 String    @db.VarChar(1)
+  Obliga_Lote_Cad               String    @db.VarChar(1)
+  CenefaE                       String    @db.VarChar(1)
+  Frescura                      String    @db.VarChar(1)
+  Codigo_Palet                  String    @db.VarChar(15)
+  Cajas_Cama                    Int       @db.SmallInt
+  Camas_Palet                   Int       @db.SmallInt
+  Piezas_Palet                  Int
+  Peso_Palet                    Decimal   @db.Decimal(18, 4)
+  ConfirmaConv                  String    @db.VarChar(1)
+  DI_Min_A                      Int       @db.SmallInt
+  DI_Max_A                      Int       @db.SmallInt
+  DI_Min_B                      Int       @db.SmallInt
+  DI_Max_B                      Int       @db.SmallInt
+  DI_Min_C                      Int       @db.SmallInt
+  DI_Max_C                      Int       @db.SmallInt
+  Dias_Caducidad                Int?
+  Porc_Costo_Revaluacion        Decimal   @db.Decimal(18, 4)
+  eCommerce                     Int?      @db.SmallInt
+  Porc_Incremento_Recepcion     Decimal   @db.Decimal(18, 4)
+  Proc_Decremento_Recepcion     Decimal   @db.Decimal(18, 4)
+  PrincipioActivo               String?   @db.VarChar(200)
+  Cve_ProductoEspejo            String?   @db.VarChar(14)
+  PorcentajeModeloEspejo        Decimal?  @db.Decimal(18, 4)
+  Carnico                       String?   @db.Char(1)
+  NivelC                        Int?
+
+  @@id([Cve_Compa_ia, Cve_Producto], map: "PK_IM_Productos_Gral")
+}
+
+model IM_Productos_Presentacion {
+  Cve_Compa_ia                    Int      @map("Cve_Compañia") @db.SmallInt
+  Cve_Producto                    String   @db.VarChar(14)
+  Cve_Presentacion                String   @db.VarChar(2)
+  Descripcion                     String?  @db.VarChar(200)
+  Cve_Producto_Alterno            String?  @db.VarChar(14)
+  Cantidad_Piezas                 Decimal? @db.Decimal(18, 4)
+  Contenido_Pieza                 String?  @db.VarChar(10)
+  Cve_UM_Contenido                String?  @db.VarChar(10)
+  Peso                            Decimal? @db.Decimal(18, 4)
+  Volumen                         Decimal? @db.Decimal(18, 8)
+  Porc_Utilidad_Sugerida_Cte      Decimal? @db.Decimal(18, 2)
+  Descuento_1                     Decimal? @db.Decimal(18, 2)
+  Descuento_2                     Decimal? @db.Decimal(18, 0)
+  Descuento_3                     Decimal? @db.Decimal(18, 2)
+  Genera_Compra_Automatica        String?  @db.Char(2)
+  Factor_Conversion               Decimal? @db.Decimal(18, 4)
+  Porc_Incremento_Presentacion    Decimal? @db.Decimal(18, 8)
+  Porc_Incremento_PresentacionM   Decimal? @db.Decimal(18, 8)
+  Cantidad_Piezas_Minima          Decimal? @db.Decimal(18, 4)
+  status                          String?  @db.Char(2)
+  Nivel                           Int?     @db.SmallInt
+  Imprimir_Presentacion           Int?     @db.SmallInt
+  Largo                           Decimal? @db.Decimal(18, 4)
+  Ancho                           Decimal? @db.Decimal(18, 4)
+  Profundo                        Decimal? @db.Decimal(18, 4)
+  Disponible_Venta_Mostrador      Int?     @db.SmallInt
+  Disponible_Venta_Ruta           Int?     @db.SmallInt
+  Disponible_Traspasos_Super      Int?     @db.SmallInt
+  Cantidad_Maxima_Traspasos_Super Int?     @db.SmallInt
+  Disponible_Club                 Int      @db.SmallInt
+  Alto_mm                         Decimal  @db.Decimal(18, 4)
+  Ancho_mm                        Decimal  @db.Decimal(18, 4)
+  Profundo_mm                     Decimal  @db.Decimal(18, 4)
+  Volumen_mm                      Decimal  @db.Decimal(18, 6)
+  DescripcionGS1                  String?  @db.VarChar(120)
+  DescripcionCortaGS1             String?  @db.VarChar(80)
+  MarcaGS1                        String?  @db.VarChar(40)
+  Acepta_decimales                Int      @db.SmallInt
+
+  @@id([Cve_Compa_ia, Cve_Producto, Cve_Presentacion], map: "PK_IM_Productos_Presentacion")
+}
+
+model IM_Productos_Promocion {
+  Cve_Sucursal             Int      @db.SmallInt
+  Cve_Producto_Maestra     String   @db.VarChar(14)
+  Cve_Presentacion_Maestra String   @db.VarChar(2)
+  Cve_Producto             String   @db.VarChar(14)
+  Cve_Presentacion         String   @db.VarChar(2)
+  CantidadComp             Float?
+  CantidadGratis           Float?
+  Activo                   Decimal? @db.Decimal(18, 0)
+  Descripcion              String?  @db.VarChar(100)
+  Medio                    Decimal? @db.Decimal(18, 0)
+
+  @@id([Cve_Sucursal, Cve_Producto_Maestra, Cve_Presentacion_Maestra, Cve_Producto, Cve_Presentacion], map: "PK_IM_Productos_Promocion")
+}
+
+model IM_Productos_Proveedor {
+  Cve_Compa_ia            Int            @map("Cve_Compañia") @db.SmallInt
+  Cve_Producto            String         @db.VarChar(14)
+  Cve_Proveedor           String         @db.VarChar(10)
+  Cve_Prioridad           Int?           @db.SmallInt
+  Cve_Prod_Prov           String         @db.VarChar(14)
+  Costo_Cotizado          Decimal?       @db.Decimal(18, 4)
+  Fecha_Cotizacion_Costo  DateTime?      @db.DateTime
+  Precio_Venta            Decimal?       @db.Decimal(18, 4)
+  Fecha_Cotizacion_Precio DateTime?      @db.DateTime
+  Descuento1              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento1") @db.Decimal(8, 2)
+  Descuento2              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento2") @db.Decimal(8, 2)
+  Descuento3              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento3") @db.Decimal(8, 2)
+  Descuento4              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento4") @db.Decimal(8, 2)
+  Descuento5              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento5") @db.Decimal(8, 2)
+  Descuento6              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento6") @db.Decimal(8, 2)
+  Descuento7              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento7") @db.Decimal(8, 2)
+  Descuento8              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento8") @db.Decimal(8, 2)
+  Descuento9              Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Descuento9") @db.Decimal(8, 2)
+  Unidades_Gratis         Int?           @default(0, map: "DF_IM_Productos_Proveedor_Unidades_Gratis_1") @db.SmallInt
+  Por_Comprar             Int?           @default(0, map: "DF_IM_Productos_Proveedor_Por_Comprar") @db.SmallInt
+  Desc_Por_Prorrateo      Decimal?       @default(0, map: "DF_IM_Productos_Proveedor_Desc_Por_Prorrateo_1") @db.Decimal(18, 6)
+  CompraEn                String?        @db.VarChar(2)
+  PM_Proveedores          PM_Proveedores @relation(fields: [Cve_Compa_ia, Cve_Proveedor], references: [Cve_Compa_ia, Cve_Proveedor], map: "FK_IM_Productos_Proveedor_PM_Proveedores")
+
+  @@id([Cve_Compa_ia, Cve_Producto, Cve_Proveedor], map: "PK_IM_Productos_Proveedor")
+}
+
+model IN_Existencias_Alm {
+  Cve_Compa_ia             Int          @map("Cve_Compañia") @db.SmallInt
+  Cve_Sucursal             Int          @db.SmallInt
+  Cve_Almacen              String       @db.VarChar(10)
+  Cve_Producto             String       @db.VarChar(14)
+  Cve_Presentacion         String       @db.VarChar(2)
+  Existencia               Decimal?     @default(0, map: "DF_IN_Existencias_Alm_Existencia") @db.Decimal(18, 4)
+  Entradas_Pendientes      Decimal?     @default(0, map: "DF_IN_Existencias_Alm_Entradas_Pendientes") @db.Decimal(18, 4)
+  Comprometido             Decimal?     @default(0, map: "DF_IN_Existencias_Alm_Comprometido") @db.Decimal(18, 4)
+  Costo_Promedio           Decimal?     @default(0, map: "DF_IN_Existencias_Alm_Costo_Promedio_1") @db.Decimal(18, 4)
+  Costo_Ultima_Compra      Decimal?     @default(0, map: "DF_IN_Existencias_Alm_Costo_Ultima_Compra_1") @db.Decimal(18, 0)
+  Precio_Minimo_Venta_Base Decimal?     @default(0, map: "DF_IN_Existencias_Alm_Precio_Minimo_Venta_Base_1") @db.Decimal(18, 4)
+  Fecha_Ultima_Compra      DateTime?    @db.DateTime
+  Ajuste                   Decimal?     @db.Decimal(18, 4)
+  Existencia_Fisica        Decimal?     @db.Decimal(18, 4)
+  Cve_Localizacion         String?      @db.VarChar(12)
+  Cve_ICA                  String?      @db.VarChar(10)
+  Maximo                   Decimal?     @db.Decimal(18, 4)
+  Minimo                   Decimal?     @db.Decimal(18, 4)
+  Punto_Reorden            Decimal?     @db.Decimal(18, 4)
+  Cantidad_Reorden         Decimal?     @db.Decimal(18, 4)
+  Status                   String?      @default("AC", map: "DF__IN_Existe__Statu__6EC0713C") @db.VarChar(2)
+  Primer_Cantidad          Decimal?     @default(0, map: "DF_IN_Existencias_Alm_Primer_Cantidad") @db.Decimal(18, 2)
+  Clasificacion            String?      @default("", map: "DF__IN_Existe__Clasi__70A8B9AE") @db.VarChar(1)
+  Cve_Modelo               Int?         @default(0, map: "DF__IN_Existe__Cve_M__719CDDE7") @db.SmallInt
+  Fecha_Ult_Act_Modelo     DateTime?    @db.DateTime
+  Dias_Min_Inv             Int?         @default(0, map: "DF__IN_Existe__Dias___72910220") @db.SmallInt
+  Dias_Max_Inv             Int?         @default(0, map: "DF__IN_Existe__Dias___73852659") @db.SmallInt
+  Rotacion                 Decimal?     @default(0, map: "DF__IN_Existe__Rotac__74794A92") @db.Decimal(18, 4)
+  GC_Almacenes             GC_Almacenes @relation(fields: [Cve_Compa_ia, Cve_Sucursal, Cve_Almacen], references: [Cve_Compa_ia, Cve_Sucursal, Cve_Almacen], onDelete: Cascade, map: "FK_IN_Existencias_Alm_GC_Almacenes")
+
+  @@id([Cve_Compa_ia, Cve_Sucursal, Cve_Almacen, Cve_Producto, Cve_Presentacion], map: "PK_IN_Existencias_Alm")
+}
+
+model IN_Existencias_Alm_Diario {
+  Cve_Compa_ia        Int      @map("Cve_Compañia") @db.SmallInt
+  Cve_Sucursal        Int      @db.SmallInt
+  Cve_Almacen         String   @db.VarChar(10)
+  Cve_Producto        String   @db.VarChar(14)
+  Cve_Presentacion    String   @db.VarChar(2)
+  Fecha               DateTime @db.DateTime
+  Existencia          Decimal? @db.Decimal(18, 4)
+  Comprometido        Decimal? @db.Decimal(18, 4)
+  Costo_Ultima_Compra Decimal? @db.Decimal(18, 4)
+  Costo_Promedio      Decimal? @db.Decimal(18, 4)
+
+  @@id([Cve_Compa_ia, Cve_Sucursal, Cve_Almacen, Cve_Producto, Cve_Presentacion, Fecha], map: "PK_in_existencias_alm_diario_respaldo")
+}
+
+model PM_Proveedores {
+  Cve_Compa_ia               Int                      @map("Cve_Compañia") @db.SmallInt
+  Cve_Proveedor              String                   @db.VarChar(10)
+  Cve_Tipo_Prov              String?                  @db.VarChar(10)
+  Cve_Plazo_Pago             String?                  @db.VarChar(10)
+  Cve_Tipo_Pago              String?                  @db.VarChar(10)
+  Cve_ICA                    String?                  @db.VarChar(10)
+  Cve_IVA                    String?                  @db.VarChar(10)
+  Cve_IEP                    String?                  @db.VarChar(10)
+  Proveedor_Generico         Int?                     @db.TinyInt
+  Descuento_Global1          Decimal?                 @db.Decimal(18, 2)
+  Descuento_Global2          Decimal?                 @db.Decimal(18, 2)
+  Descuento_Global3          Decimal?                 @db.Decimal(18, 2)
+  Descuento_Global_Finan1    Decimal?                 @db.Decimal(8, 2)
+  Descuento_Global_Finan2    Decimal?                 @db.Decimal(8, 2)
+  Nombre                     String?                  @db.VarChar(100)
+  Calle_No                   String?                  @db.VarChar(50)
+  Entre_Calles               String?                  @db.VarChar(50)
+  Colonia                    String                   @db.VarChar(50)
+  Del_Municipio              String?                  @db.VarChar(50)
+  CP                         String?                  @db.Char(5)
+  Cve_Poblacion              Int?                     @db.SmallInt
+  RFC                        String?                  @db.VarChar(20)
+  Telefono                   String?                  @db.VarChar(30)
+  Fax                        String?                  @db.VarChar(20)
+  EMail                      String?                  @db.VarChar(50)
+  Contacto                   String?                  @db.VarChar(50)
+  Status                     String?                  @db.Char(2)
+  Cve_Clase_Prov             String?                  @db.VarChar(10)
+  flag_backorder             Boolean?
+  Inicio_fecha_vencimiento   Int?                     @db.TinyInt
+  cve_moneda                 String?                  @db.VarChar(10)
+  Semanas_Visita             Int?                     @db.SmallInt
+  Fecha_Ultima_OC_Aut        DateTime?                @db.DateTime
+  Dias_Inventario            Int?                     @db.SmallInt
+  Dias_Inventario_Maximo     Int?                     @db.SmallInt
+  Entrega_en_Cedis           Int?                     @db.SmallInt
+  Dias_Entrega               Int?                     @db.SmallInt
+  En_PDC                     String?                  @db.Char(1)
+  Razon_Social               String?                  @db.VarChar(50)
+  Apellido_Paterno           String?                  @db.VarChar(50)
+  Apellido_Materno           String?                  @db.VarChar(50)
+  Calle                      String?                  @db.VarChar(100)
+  Numero_Exterior            String?                  @db.VarChar(20)
+  Numero_Interior            String?                  @db.VarChar(20)
+  Observaciones_OC           String?                  @db.VarChar(60)
+  Observaciones_Precios      String?                  @db.VarChar(250)
+  CURP                       String?                  @db.VarChar(20)
+  Cve_Cliente_Rel            String?                  @db.VarChar(10)
+  Bloqueado_Para_Compras     String?                  @db.Char(1)
+  Cedis                      String?                  @db.VarChar(50)
+  Entrega_en_Gbs             Int?                     @db.SmallInt
+  Cve_Giro                   String?                  @db.VarChar(10)
+  Folio_Cedula_RFC           String?                  @db.VarChar(20)
+  Folio_IEPS                 String?                  @db.VarChar(20)
+  Compra_Automatica          String?                  @db.Char(1)
+  Compra_Local               String?                  @db.Char(1)
+  Dias_Adicional_Venc        Int?
+  Usuario                    String?                  @db.VarChar(10)
+  DI_Min_A                   Int                      @db.SmallInt
+  DI_Max_A                   Int                      @db.SmallInt
+  DI_Min_B                   Int                      @db.SmallInt
+  DI_Max_B                   Int                      @db.SmallInt
+  DI_Min_C                   Int                      @db.SmallInt
+  DI_Max_C                   Int                      @db.SmallInt
+  Cve_Banco                  Int?                     @db.SmallInt
+  Cve_Cuenta_Bancaria        String?                  @db.VarChar(20)
+  Cve_Suc_Banco              String?                  @db.VarChar(5)
+  Cve_Plaza_banco            String?                  @db.VarChar(6)
+  Cve_Referencia_Rikoza      String?                  @db.VarChar(40)
+  Cve_Referencia_Rivera      String?                  @db.VarChar(40)
+  Fecha_Alta                 DateTime?                @db.DateTime
+  AConsignacion              String?                  @db.VarChar(1)
+  Fabricante                 String?                  @db.VarChar(1)
+  Dias_Entrega_S             Int                      @db.SmallInt
+  Bloqueo_Temp               String                   @db.VarChar(2)
+  Familias                   String?                  @db.VarChar(200)
+  SucursalesNo               String                   @db.VarChar(120)
+  SucursalesTRS              String                   @db.VarChar(120)
+  eMail1                     String                   @db.VarChar(50)
+  eMail2                     String                   @db.VarChar(50)
+  Tipo_Cuenta_Destino        String?                  @db.VarChar(5)
+  Plazo                      String?                  @db.VarChar(5)
+  Cve_Pais                   Int?                     @db.SmallInt
+  Cve_Banamex                Int?                     @db.SmallInt
+  Cve_Cuenta_Banamex         String?                  @db.VarChar(20)
+  Cve_Suc_Banamex            String?                  @db.VarChar(5)
+  Descripcion_Banamex        String?                  @db.VarChar(40)
+  Referencia_Banamex         String?                  @db.VarChar(40)
+  Descuento_Info1            Decimal?                 @db.Decimal(18, 2)
+  Descuento_Info2            Decimal?                 @db.Decimal(18, 2)
+  NoPermiteSDP               String                   @db.VarChar(1)
+  Descuento_Info3            Decimal?                 @db.Decimal(8, 2)
+  Descuento_Info4            Decimal?                 @db.Decimal(8, 2)
+  Usuario_Modifica           String?                  @db.VarChar(10)
+  sustitucion                String?                  @db.VarChar(2)
+  AumentoCXP                 Int                      @db.SmallInt
+  c_Colonia                  String?                  @db.VarChar(10)
+  c_Localidad                String?                  @db.VarChar(10)
+  c_Municipio                String?                  @db.VarChar(10)
+  c_CodigoPostal             String?                  @db.VarChar(10)
+  c_Estado                   String?                  @db.VarChar(10)
+  No_KM                      Decimal?                 @db.Decimal(18, 2)
+  Retencion                  String                   @db.VarChar(1)
+  PorcRetencion              Decimal                  @db.Decimal(18, 2)
+  Prov_Esp                   String                   @db.VarChar(1)
+  ProntoPago1                Decimal                  @db.Decimal(18, 2)
+  ProntoPago2                Decimal                  @db.Decimal(18, 2)
+  ProntoPago3                Decimal                  @db.Decimal(18, 2)
+  No_Dias1                   Decimal                  @db.Decimal(18, 2)
+  No_Dias2                   Decimal                  @db.Decimal(18, 2)
+  No_Dias3                   Decimal                  @db.Decimal(18, 2)
+  SinProntoPago              Decimal                  @db.Decimal(18, 2)
+  No_DiasSPP                 Decimal                  @db.Decimal(18, 2)
+  Margen                     Decimal                  @db.Decimal(18, 2)
+  Logistico                  Decimal                  @db.Decimal(18, 2)
+  Comercial                  Decimal                  @db.Decimal(18, 2)
+  Maniobra                   Decimal                  @db.Decimal(18, 2)
+  Merma                      Decimal                  @db.Decimal(18, 2)
+  Otros1                     Decimal                  @db.Decimal(18, 2)
+  Otros2                     Decimal                  @db.Decimal(18, 2)
+  ProntoPagoR1               Decimal                  @db.Decimal(18, 2)
+  No_DiasR1                  Decimal                  @db.Decimal(18, 2)
+  ProntoPagoR2               Decimal                  @db.Decimal(18, 2)
+  No_DiasR2                  Decimal                  @db.Decimal(18, 2)
+  ProntoPagoR3               Decimal                  @db.Decimal(18, 2)
+  No_DiasR3                  Decimal                  @db.Decimal(18, 2)
+  SinProntoPagoR             Decimal                  @db.Decimal(18, 2)
+  No_DiasSPPR                Decimal                  @db.Decimal(18, 2)
+  MargenR                    Decimal                  @db.Decimal(18, 2)
+  LogisticoR                 Decimal                  @db.Decimal(18, 2)
+  ComercialR                 Decimal                  @db.Decimal(18, 2)
+  ManiobraR                  Decimal                  @db.Decimal(18, 2)
+  OtrosR1                    Decimal                  @db.Decimal(18, 2)
+  OtrosR2                    Decimal                  @db.Decimal(18, 2)
+  Observaciones_Recepcion    String?                  @db.VarChar(250)
+  Plazo_Credito              String?                  @db.VarChar(10)
+  Modifica_LP_OC             String                   @db.VarChar(1)
+  DiasProvision              Int?                     @db.SmallInt
+  DiasProvision_S            Int?                     @db.SmallInt
+  PresRecibeMay              Int?                     @db.SmallInt
+  PresRecibeSuper            Int?                     @db.SmallInt
+  PedidosConsignados         String?                  @db.Char(1)
+  Valida_CartaProv           String?                  @db.Char(1)
+  Cve_Banco_Rikoza           Int                      @db.SmallInt
+  Cve_Cuenta_Bancaria_Rikoza String                   @db.VarChar(20)
+  Cve_Suc_Banco_Rikoza       String                   @db.VarChar(5)
+  Cve_Plaza_banco_Rikoza     String                   @db.VarChar(6)
+  Repse                      String                   @db.VarChar(1)
+  IM_Productos_Proveedor     IM_Productos_Proveedor[]
+
+  @@id([Cve_Compa_ia, Cve_Proveedor], map: "PK_PM_Proveedores")
+}
