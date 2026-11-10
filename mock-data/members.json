@@ -1,0 +1,5 @@
+[
+  { "Cve_Compa_ia": 1, "Cve_Cliente": "C0001", "NoTarjeta": "5550001", "Nombre": "Alice",  "A_Paterno": "García",  "A_Materno": "López",      "Genero": "F" },
+  { "Cve_Compa_ia": 1, "Cve_Cliente": "C0002", "NoTarjeta": "5550002", "Nombre": "Carlos", "A_Paterno": "Méndez",  "A_Materno": "Hernández", "Genero": "M" },
+  { "Cve_Compa_ia": 1, "Cve_Cliente": "C0003", "NoTarjeta": "5550003", "Nombre": "Marta",  "A_Paterno": "Ruiz",    "A_Materno": "Torres",      "Genero": "F" }
+]

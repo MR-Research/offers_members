@@ -1,0 +1,92 @@
+[
+  {
+    "Cve_producto": "P001",
+    "Descripcion": "Bebida Cola 355 ml",
+    "URL_Imagen": "localhost:4100/images/prod-001.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P002",
+    "Descripcion": "Bebida Cola 1 L",
+    "URL_Imagen": "localhost:4100/images/prod-002.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P003",
+    "Descripcion": "Jugo de Naranja 1 L",
+    "URL_Imagen": "localhost:4100/images/prod-003.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P004",
+    "Descripcion": "Agua Mineral 1.5 L",
+    "URL_Imagen": "localhost:4100/images/prod-004.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P005",
+    "Descripcion": "Galleta Salada 200 g",
+    "URL_Imagen": "localhost:4100/images/prod-005.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P006",
+    "Descripcion": "Cereal de Maíz 400 g",
+    "URL_Imagen": "localhost:4100/images/prod-006.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P007",
+    "Descripcion": "Café Soluble 95 g",
+    "URL_Imagen": "localhost:4100/images/prod-007.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P008",
+    "Descripcion": "Leche Entera 1 L",
+    "URL_Imagen": "localhost:4100/images/prod-008.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P009",
+    "Descripcion": "Queso Manchego 250 g",
+    "URL_Imagen": "localhost:4100/images/prod-009.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P010",
+    "Descripcion": "Jamón Cocido 200 g",
+    "URL_Imagen": "localhost:4100/images/prod-010.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P011",
+    "Descripcion": "Pasta Espagueti 500 g",
+    "URL_Imagen": "localhost:4100/images/prod-011.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P012",
+    "Descripcion": "Arroz 1 kg",
+    "URL_Imagen": "localhost:4100/images/prod-012.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P013",
+    "Descripcion": "Aceite de Oliva 750 ml",
+    "URL_Imagen": "localhost:4100/images/prod-013.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P014",
+    "Descripcion": "Atún en Lata 120 g",
+    "URL_Imagen": "localhost:4100/images/prod-014.svg",
+    "status": "AC"
+  },
+  {
+    "Cve_producto": "P015",
+    "Descripcion": "Salsa de Tomate 500 ml",
+    "URL_Imagen": "localhost:4100/images/prod-015.svg",
+    "status": "AC"
+  }
+]

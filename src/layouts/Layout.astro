@@ -10,9 +10,39 @@ import './Layout.css';
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Ofertas</title>
-		<slot name="topBarWidget" />
 	</head>
 	<body class="my-md-4">
+		<script data-astro-inline>
+			// Astro emits <link rel="preload"> elements next to images that appear inside
+			// island content. Those extra children sit INSIDE the <astro-island> element and
+			// break React hydration (mismatch → temporarily duplicated DOM + React #418/#423
+			// errors). Strip them the moment islands are parsed: each island only hydrates
+			// after its component bundle has been fetched, so this always wins the race.
+			(() => {
+				const strip = (root) => {
+					if (!root || !root.querySelectorAll) return;
+					const islands = root.matches && root.matches('astro-island')
+						? [root]
+						: root.querySelectorAll('astro-island');
+					islands.forEach((i) =>
+						i.querySelectorAll('link[rel="preload"]').forEach((l) => l.remove())
+					);
+				};
+				strip(document);
+				const mo = new MutationObserver((muts) => {
+					for (const m of muts)
+						for (const n of m.addedNodes) if (n.nodeType === 1) strip(n);
+				});
+				mo.observe(document.documentElement, { childList: true, subtree: true });
+				document.addEventListener('DOMContentLoaded', () => {
+					strip(document);
+					mo.disconnect();
+				});
+			})();
+		</script>
+		<!-- The top bar must live in <body>: React islands inside <head> are invalid HTML
+		     (the parser moves them into body), which breaks hydration and duplicates the navbar. -->
+		<slot name="topBarWidget" />
 		<Container>
 			<Row>
 				<slot name="userInfoWidget" />

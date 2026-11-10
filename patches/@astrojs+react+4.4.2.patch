@@ -1,0 +1,21 @@
+diff --git a/node_modules/@astrojs/react/dist/client.js b/node_modules/@astrojs/react/dist/client.js
+index e66de81..819c73f 100644
+--- a/node_modules/@astrojs/react/dist/client.js
++++ b/node_modules/@astrojs/react/dist/client.js
+@@ -87,12 +87,14 @@ var client_default = (element) => (Component, props, { default: children, ...slo
+     });
+   }
+   startTransition(() => {
+-    const root = getOrCreateRoot(element, () => {
++    getOrCreateRoot(element, () => {
+       const r = hydrateRoot(element, componentEl, renderOptions);
+       element.addEventListener("astro:unmount", () => r.unmount(), { once: true });
+       return r;
+     });
+-    root.render(componentEl);
++    // PATCH: no root.render(componentEl) after hydrateRoot. With React 19 that call
++    // interrupts the in-progress hydration and forces a "client render of the entire
++    // root", leaving the adopted server DOM in place -> duplicated island content.
+   });
+ };
+ export {

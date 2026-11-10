@@ -1,0 +1,18 @@
+[
+  { "Cve_Producto": "P001", "Descripcion": "Bebida Cola 355 ml", "Contenido_Pieza": "355 ml", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P002", "Descripcion": "Bebida Cola 1 L", "Contenido_Pieza": "1 L", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P003", "Descripcion": "Jugo de Naranja 1 L", "Contenido_Pieza": "1 L", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P004", "Descripcion": "Agua Mineral 1.5 L", "Contenido_Pieza": "1.5 L", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P005", "Descripcion": "Galleta Salada 200 g", "Contenido_Pieza": "200 g", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P006", "Descripcion": "Cereal de Maíz 400 g", "Contenido_Pieza": "400 g", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P007", "Descripcion": "Café Soluble 95 g", "Contenido_Pieza": "95 g", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P008", "Descripcion": "Leche Entera 1 L", "Contenido_Pieza": "1 L", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P009", "Descripcion": "Queso Manchego 250 g", "Contenido_Pieza": "250 g", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P010", "Descripcion": "Jamón Cocido 200 g", "Contenido_Pieza": "200 g", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P011", "Descripcion": "Pasta Espagueti 500 g", "Contenido_Pieza": "500 g", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P012", "Descripcion": "Arroz 1 kg", "Contenido_Pieza": "1 kg", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P013", "Descripcion": "Aceite de Oliva 750 ml", "Contenido_Pieza": "750 ml", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P014", "Descripcion": "Atún en Lata 120 g", "Contenido_Pieza": "120 g", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P015", "Descripcion": "Salsa de Tomate 500 ml", "Contenido_Pieza": "500 ml", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "AC" },
+  { "Cve_Producto": "P016", "Descripcion": "Producto Descontinuado", "Contenido_Pieza": "100 g", "Cve_Presentacion": "U1", "Cantidad_Piezas": 1, "Factor_Conversion": 1, "status": "IN" }
+]

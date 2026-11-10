@@ -1,0 +1,15 @@
+---
+export const prerender = false; // server-rendered so Astro.rewrite("/404") works in the node SSR adapter
+import Layout from '../layouts/Layout.astro';
+---
+<Layout>
+	<!-- The content must fill one of Layout's named slots (there is no default slot). -->
+	<div slot="testWidget" class="col-12 text-center py-5">
+		<h1 class="display-5 mb-3">Página no encontrada</h1>
+		<p class="lead mb-4">
+			No encontramos ofertas para esa tarjeta. Verifica el número de membrete
+			(o member ID) e inténtalo de nuevo.
+		</p>
+		<a class="btn btn-primary" href="/">Volver al inicio</a>
+	</div>
+</Layout>
