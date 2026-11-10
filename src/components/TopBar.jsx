@@ -33,7 +33,7 @@ function TopBar({dataParams}) {
                 <Navbar.Toggle aria-controls="responsive-navbar-nav" />
                 <Navbar.Collapse id="responsive-navbar-nav" className="justify-content-end">
                 <Nav className="me-auto">
-                    <DropdownButton client:load id="dropdown-item-button" title="Seleccione una sucursal">
+                    <DropdownButton id="dropdown-item-button" title="Seleccione una sucursal">
                         {dataParams.locationData.map((option, index) => {
                             return (
                                         <Dropdown.Item 
@@ -75,7 +75,7 @@ function TopBar({dataParams}) {
                     </DropdownButton>
                 </Nav>
                 <Nav>
-                    <Form inline onSubmit={ (e) => {
+                    <Form onSubmit={ (e) => {
                         e.preventDefault();
                         //console.log("Search button pressed");                        
                         const formData = new FormData(e.target),

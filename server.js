@@ -1,63 +1,48 @@
 import express from 'express';
-import { PrismaClient } from '@prisma/client';
-import {config} from 'dotenv';
+import { config } from 'dotenv';
 import { handler as ssrHandler } from './dist/server/entry.mjs';
+import {
+  findOffers,
+  findMember,
+  findLocations,
+  findProductDetails,
+  findProductImages,
+  close as closeData,
+  activeBackendName,
+} from './lib/data/index.js';
 
 
 config.apply();
 let port = "8080"
 const base = '/';
 if (process.env.NODE_ENV === "development") {
-    port = process.env.PORT_DEV;
+    port = process.env.PORT_DEV ?? "4100";
 } else if (process.env.NODE_ENV === "production") {
-    port = process.env.PORT_PROD;
+    port = process.env.PORT_PROD ?? "8080";
 }
 const app = express();
-const prisma = new PrismaClient();
 
+// Data backends (docs/specs/03-prisma-data-layer.md):
+//   DATA_SOURCE=mock   → JSON sample data (mock-data/*.json) — default, no database needed
+//   DATA_SOURCE=prisma → SQLite database via Prisma ORM (DATABASE_URL, seed: `npm run db:seed`)
 
 async function getData(cardID) {
     let memberId =  cardID;
     let rspns = {};
-    let cardHolderData = await prisma.iA_ofertas_clusters.findMany({
-        where: {
-            NoTarjeta: memberId
-        }
-    });
-    if (cardHolderData != undefined && cardHolderData.length > 0) { 
-        // almacenar datos de usuario
-        let defaultLocation = Array.from(new Set(cardHolderData.map(value => value.Cve_Sucursal)))[0];
-        const myMap = new Map(cardHolderData);
-        let userData = 
+    // All offers assigned to this member card
+    let cardHolderData = await findOffers({ memberId });
+    if (cardHolderData != undefined && cardHolderData.length > 0) {
+        // store member data (rows are sorted by store, so the first store with offers is the default)
+        let uniqueStores = [...new Set(cardHolderData.map(value => value.Cve_Sucursal))].sort((a, b) => a - b);
+        const userData =
             {
                 "cardID": cardHolderData.at(0).NoTarjeta,
-                "defaultLocation": defaultLocation,
-                "AvailableLocations": Array.from(new Set(cardHolderData.map(value => value.Cve_Sucursal)))
+                "defaultLocation": uniqueStores[0],
+                "AvailableLocations": uniqueStores
             }
         ;
-        let userInfo = await prisma.gR_ClubPrecios.findFirst({
-            select: {
-                Nombre: true,
-                A_Paterno: true,
-                A_Materno: true,
-                Genero: true
-            },
-            where: {
-                Cve_Compa_ia: 1,
-                NoTarjeta: memberId
-            }
-        });
-        let StoreNames = await prisma.gC_Almacenes.findMany({
-            select: {
-                Cve_Sucursal: true,
-                Descripcion: true
-            },
-            where: {
-                Cve_Sucursal: {
-                    in: userData.AvailableLocations,
-                }
-            }
-        });
+        let userInfo = await findMember({ memberId });
+        let StoreNames = await findLocations({ sucursales: userData.AvailableLocations });
         userData.userInfo = userInfo;
         let obtainedLocations = [];
         let locationData = Object.values(
@@ -69,65 +54,16 @@ async function getData(cardID) {
             return r;
             }, {})
         );
-        // encontrar ofertas
-        let cardHolderProductDealMeta = await prisma.iA_ofertas_clusters.findMany({
-            select: {
-                Cve_Sucursal: true,
-                Cve_Producto: true,
-                Porc_Descuento: true,
-                Precio_Oferta: true,
-                Precio_Normal: true,
-                Cve_Presentacion: true
-            },
-            where: {
-                NoTarjeta: memberId,
-                Cve_Sucursal: {
-                    in: userData.AvailableLocations
-                }
-            }
-        });
+        // find the member's offers at their available stores
+        let cardHolderProductDealMeta = await findOffers({ memberId, sucursales: userData.AvailableLocations });
+        let productCodes = [...new Set(cardHolderProductDealMeta.map(value => value.Cve_Producto))];
 
-        let productDetails = await prisma.iM_Productos_Presentacion.findMany({
-            select: {
-                Cve_Presentacion: true,
-                Cve_Producto: true,
-                Descripcion: true,
-                Cantidad_Piezas: true,
-                Contenido_Pieza: true,
-                Factor_Conversion: true
-            },
-            where: {
-                status: 'AC',
-                Cve_Producto: {
-                    in: cardHolderProductDealMeta.map(value => value.Cve_Producto),
-                }
-            }
-        });        
+        let productDetails = await findProductDetails({ productos: productCodes });
 
-        let productImages = await prisma.iM_Imagenes_Productos.findMany({
-            select: {
-                Cve_producto: true,
-                URL_Imagen: true
-            },
-            where: {
-                Cve_producto: {
-                    in: cardHolderProductDealMeta.map(value => value.Cve_Producto)
-                }
-            }
-        });
+        let productImages = await findProductImages({ productos: productCodes });
 
-        cardHolderProductDealMeta.map(value => {
-            value.Porc_Descuento = value.Porc_Descuento.toNumber();
-            value.Precio_Oferta = value.Precio_Oferta.toNumber();
-            value.Precio_Normal = value.Precio_Normal.toNumber();
-        }
-        );
-
-        productDetails.map(value => {
-            value.Cantidad_Piezas = value.Cantidad_Piezas.toNumber();
-            value.Factor_Conversion = value.Factor_Conversion.toNumber();
-        }
-        );        
+        // The simplified schema uses SQLite-compatible Float columns, so Prisma returns
+        // plain JS numbers — no Decimal .toNumber() conversion is needed anymore.
 
         rspns.productDealData = {
             userData,
@@ -143,24 +79,28 @@ async function getData(cardID) {
             "Error": "Invalid Card ID"
         });
     }
-    
+
 };
 
 app.use(base, express.static('dist/client/'));
-await app.use(async (req, res, next) => { 
+await app.use(async (req, res, next) => {
     let locals = [];
-    // filtrar metodos GET
+    // filter GET methods
     if (req.method === 'GET') {
         let paramsURL = req.url.split("/");
-        //console.log(paramsURL);
         if (paramsURL.length === 3 && paramsURL.includes("memberID") && !isNaN(paramsURL[2])) {
-            locals = await getData(paramsURL[2]);          
-        } 
+            locals = await getData(paramsURL[2]);
+        }
     }
 
-ssrHandler(req, res, next, locals);
+    ssrHandler(req, res, next, locals);
 });
 
 app.listen(port, '127.0.0.1', () => {
-    console.log(`Server is running on port ${port}`);
+    console.log(`Server is running on port ${port} (DATA_SOURCE=${activeBackendName})`);
+});
+
+process.on('SIGTERM', async () => {
+    await closeData();
+    process.exit(0);
 });

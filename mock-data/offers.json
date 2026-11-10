@@ -1,0 +1,392 @@
+[
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P001",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 10,
+    "Precio_Oferta": 11.25,
+    "Precio_Normal": 12.5
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P002",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 15.3,
+    "Precio_Normal": 18
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P003",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 20,
+    "Precio_Oferta": 18.2,
+    "Precio_Normal": 22.75
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P004",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 25,
+    "Precio_Oferta": 11.25,
+    "Precio_Normal": 15
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P005",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 30,
+    "Precio_Oferta": 17.43,
+    "Precio_Normal": 24.9
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P006",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 10,
+    "Precio_Oferta": 34.65,
+    "Precio_Normal": 38.5
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P007",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 38.42,
+    "Precio_Normal": 45.2
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P008",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 20,
+    "Precio_Oferta": 16.8,
+    "Precio_Normal": 21
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P009",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 25,
+    "Precio_Oferta": 39.26,
+    "Precio_Normal": 52.35
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P010",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 30,
+    "Precio_Oferta": 34.13,
+    "Precio_Normal": 48.75
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P002",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 15.3,
+    "Precio_Normal": 18
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P004",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 25,
+    "Precio_Oferta": 11.25,
+    "Precio_Normal": 15
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P006",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 10,
+    "Precio_Oferta": 34.65,
+    "Precio_Normal": 38.5
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P008",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 20,
+    "Precio_Oferta": 16.8,
+    "Precio_Normal": 21
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P010",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 30,
+    "Precio_Oferta": 34.13,
+    "Precio_Normal": 48.75
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P012",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 28.9,
+    "Precio_Normal": 34
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P014",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 25,
+    "Precio_Oferta": 20.7,
+    "Precio_Normal": 27.6
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1003,
+    "Cve_Producto": "P003",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 20,
+    "Precio_Oferta": 18.2,
+    "Precio_Normal": 22.75
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1003,
+    "Cve_Producto": "P005",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 30,
+    "Precio_Oferta": 17.43,
+    "Precio_Normal": 24.9
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1003,
+    "Cve_Producto": "P007",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 38.42,
+    "Precio_Normal": 45.2
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1003,
+    "Cve_Producto": "P009",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 25,
+    "Precio_Oferta": 39.26,
+    "Precio_Normal": 52.35
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1003,
+    "Cve_Producto": "P011",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 10,
+    "Precio_Oferta": 17.91,
+    "Precio_Normal": 19.9
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1003,
+    "Cve_Producto": "P013",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550001",
+    "Porc_Descuento": 20,
+    "Precio_Oferta": 71.92,
+    "Precio_Normal": 89.9
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P001",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 10,
+    "Precio_Oferta": 11.25,
+    "Precio_Normal": 12.5
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P002",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 15.3,
+    "Precio_Normal": 18
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P003",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 20,
+    "Precio_Oferta": 18.2,
+    "Precio_Normal": 22.75
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P004",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 25,
+    "Precio_Oferta": 11.25,
+    "Precio_Normal": 15
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P005",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 30,
+    "Precio_Oferta": 17.43,
+    "Precio_Normal": 24.9
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P006",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 10,
+    "Precio_Oferta": 34.65,
+    "Precio_Normal": 38.5
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P007",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 38.42,
+    "Precio_Normal": 45.2
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P008",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 20,
+    "Precio_Oferta": 16.8,
+    "Precio_Normal": 21
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P009",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 25,
+    "Precio_Oferta": 39.26,
+    "Precio_Normal": 52.35
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P010",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 30,
+    "Precio_Oferta": 34.13,
+    "Precio_Normal": 48.75
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P011",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 10,
+    "Precio_Oferta": 17.91,
+    "Precio_Normal": 19.9
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1001,
+    "Cve_Producto": "P012",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550002",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 28.9,
+    "Precio_Normal": 34
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P003",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550003",
+    "Porc_Descuento": 20,
+    "Precio_Oferta": 18.2,
+    "Precio_Normal": 22.75
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P005",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550003",
+    "Porc_Descuento": 30,
+    "Precio_Oferta": 17.43,
+    "Precio_Normal": 24.9
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P007",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550003",
+    "Porc_Descuento": 15,
+    "Precio_Oferta": 38.42,
+    "Precio_Normal": 45.2
+  },
+  {
+    "Cve_Compa_ia": 1,
+    "Cve_Sucursal": 1002,
+    "Cve_Producto": "P011",
+    "Cve_Presentacion": "U1",
+    "NoTarjeta": "5550003",
+    "Porc_Descuento": 10,
+    "Precio_Oferta": 17.91,
+    "Precio_Normal": 19.9
+  }
+]

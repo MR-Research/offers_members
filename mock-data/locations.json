@@ -1,0 +1,5 @@
+[
+  { "Cve_Sucursal": 1001, "Descripcion": "Sucursal Centro" },
+  { "Cve_Sucursal": 1002, "Descripcion": "Sucursal Norte" },
+  { "Cve_Sucursal": 1003, "Descripcion": "Sucursal Sur" }
+]
