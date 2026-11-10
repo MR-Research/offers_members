@@ -170,4 +170,4 @@ No se detectaron dependencias con licencias incompatibles (por ejemplo, GPL-2.0-
 >
 > **Parche local:** el directorio `patches/` contiene un parche pequeño aplicado a `@astrojs/react` (Apache-2.0) mediante `patch-package` (ejecutado en el script `postinstall` de `package.json`). El archivo de parche es parte de este proyecto y está sujeto a la GPLv3; al tratarse de un derivado de código Apache-2.0, la combinación es lícita conforme a lo anterior.
 
-© David Cantu, Karen Vazquez
+© David Cantu
