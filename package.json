@@ -13,7 +13,8 @@
     "db:seed": "node prisma/seed.js",
     "test:integration": "node --test tests/integration/",
     "test:e2e": "playwright test",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "screenshots": "node scripts/capture-readme-screenshots.mjs"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
