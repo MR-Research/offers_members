@@ -115,7 +115,7 @@ Key design decisions:
 ├── playwright.config.ts       E2E config: Chromium, 1 worker, HTML report, auto-started web server
 ├── .env                       (git-ignored) local configuration — see template in [Configuration](#configuration)
 ├── .gitignore                 ignores node_modules, .env, dist, .astro, dev.db, Playwright artifacts
-├── LICENSE                    GNU GPL v3 (full text) — the license of this project
+├── LICENSE                    MIT (full text) — the license of this project
 │
 ├── prisma/
 │   └── seed.js                Seeds SQLite from mock-data/*.json (deleteMany + createMany per table)
@@ -359,17 +359,9 @@ Runs `scripts/capture-readme-screenshots.mjs`: builds the app if needed, starts 
 
 ### Project license
 
-This project (all of the repository's original code: `server.js`, `schema.prisma`, `prisma/`, `lib/`, `mock-data/`, `src/`, `tests/`, `patches/` and the documentation) is distributed under the **GNU General Public License version 3 (GPLv3)**.
+This project (all of the repository's original code: `server.js`, `schema.prisma`, `prisma/`, `lib/`, `mock-data/`, `src/`, `tests/`, `patches/` and the documentation) is distributed under the **MIT License**.
 
-The full license text is in the [LICENSE](LICENSE) file. It can also be consulted at <https://www.gnu.org/licenses/gpl-3.0.html>.
-
-#### Disclaimer
-
-In accordance with section 16 of the GPLv3 ("NO PROVIDES ANY WARRANTY"):
-
-> THE PROGRAM IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR ANY OTHER PARTY BE LIABLE TO YOU FOR ANY CONTRACTUAL, DELICTUAL OR OTHER LIABILITY, ARISING OUT OF OR IN CONNECTION WITH THE PROGRAM OR THE USE OR OTHER DEALINGS IN THE PROGRAM, EVEN IF YOU HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-When distributing or modifying the program, you assume the responsibility of complying with the terms of the GPLv3 (in particular, sections 5 and 6: license modified versions under the same license and notify users of the changes).
+The full license text is in the [LICENSE](LICENSE) file.
 
 ### Node.js dependency licenses
 
@@ -411,18 +403,10 @@ Additionally, the transitive dependency `astro` (5.18.2, installed as a peer dep
 |---------|---------|
 | `dotenv` | 16.6.1 |
 
-#### Compatibility with the GPLv3
+#### Compatibility with the MIT License
 
-The three licenses present in the dependencies — **MIT**, **BSD-2-Clause**, and **Apache-2.0** — are compatible with the **GPLv3**:
+All dependencies use permissive licenses (**MIT**, **BSD-2-Clause**, or **Apache-2.0**) that are fully compatible with the **MIT License**:
 
-- MIT and BSD-2-Clause are permissive licenses: their code can be included in a GPLv3 project (the copyright and license notice must be preserved).
-- Apache-2.0 includes an explicit alternate license grant towards the GPLv3 (section 3 of Apache-2.0), so it is also compatible (the GPLv3 requires including the corresponding patent notice).
+- MIT, BSD-2-Clause, and Apache-2.0 are all permissive licenses that allow inclusion, modification, and redistribution under the MIT License (copyright and license notices must be preserved).
 
-No dependencies with incompatible licenses were detected (for example, GPL-2.0-only, AGPL-3.0, or proprietary/restrictive copyleft licenses).
 
-> **Note:** this audit covers the *declared* dependencies in `package.json`. The full tree of transitive dependencies is resolved through `package-lock.json`; to regenerate a complete audit, you can use:
-> `npm ls --all --parseable` or `npm licenses` (after `npm install`).
->
-> **Local patch:** the `patches/` directory contains a small patch applied to `@astrojs/react` (Apache-2.0) via `patch-package` (run in the `postinstall` script of `package.json`). The patch file is part of this project and is subject to the GPLv3; being a derivative of Apache-2.0 code, the combination is lawful as described above.
-
-© David Cantu
