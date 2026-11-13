@@ -20,7 +20,7 @@
     "seed": "node prisma/seed.js"
   },
   "author": "David Cantu",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "dependencies": {
     "@astrojs/node": "^9.2.2",
     "@astrojs/react": "^4.3.0",
