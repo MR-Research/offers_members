@@ -424,5 +424,3 @@ No dependencies with incompatible licenses were detected (for example, GPL-2.0-o
 > `npm ls --all --parseable` or `npm licenses` (after `npm install`).
 >
 > **Local patch:** the `patches/` directory contains a small patch applied to `@astrojs/react` (Apache-2.0) via `patch-package` (run in the `postinstall` script of `package.json`). The patch file is part of this project and is subject to the GPLv3; being a derivative of Apache-2.0 code, the combination is lawful as described above.
-
-© David Cantu
