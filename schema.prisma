@@ -7,16 +7,18 @@
 //   - IM_Productos_Presentacion: product presentation minimal info
 //   - IM_Imagenes_Productos:    product image URL
 //
-// The datasource targets SQLite, so SQL-Server-specific column types
-// (@db.SmallInt, @db.VarChar, @db.Decimal, @db.Money, @db.TinyInt, @db.Char, @db.DateTime)
-// are removed and numeric columns use Int / Float.
+// The datasource targets PostgreSQL. The original enterprise schema used
+// SQL-Server-specific column types (@db.SmallInt, @db.VarChar, @db.Decimal,
+// @db.Money, @db.TinyInt, @db.Char, @db.DateTime); those are removed and the
+// models use plain Int / Float / String types, which map cleanly to PostgreSQL
+// (integer / double precision / text) and keep the returned JS values simple.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 

@@ -24,7 +24,7 @@ const app = express();
 
 // Data backends (docs/specs/03-prisma-data-layer.md):
 //   DATA_SOURCE=mock   → JSON sample data (mock-data/*.json) — default, no database needed
-//   DATA_SOURCE=prisma → SQLite database via Prisma ORM (DATABASE_URL, seed: `npm run db:seed`)
+//   DATA_SOURCE=prisma → PostgreSQL database via Prisma ORM (DATABASE_URL, seed: `npm run db:seed`)
 
 async function getData(cardID) {
     let memberId =  cardID;
@@ -62,7 +62,7 @@ async function getData(cardID) {
 
         let productImages = await findProductImages({ productos: productCodes });
 
-        // The simplified schema uses SQLite-compatible Float columns, so Prisma returns
+        // The simplified schema uses plain Float (double precision) columns, so Prisma returns
         // plain JS numbers — no Decimal .toNumber() conversion is needed anymore.
 
         rspns.productDealData = {
