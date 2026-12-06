@@ -9,7 +9,7 @@ A member opens `/memberID/<card number>` and gets, in a single page load:
 - a **store switcher**, a **search box** and **pagination**,
 - all of it rendered on the server and enhanced client-side with React — no client-side data fetching, no exposed JSON API.
 
-The project ships with a complete, self-contained sample dataset and a **dual data layer**: it can run on plain JSON mock data with **no database at all**, or on a real **SQLite database through the Prisma ORM** — same code, switched with one environment variable. Both backends are covered by automated integration tests and browser-level end-to-end tests.
+The project ships with a complete, self-contained sample dataset and a **dual data layer**: it can run on plain JSON mock data with **no database at all**, or on a real **PostgreSQL database through the Prisma ORM** — same code, switched with one environment variable. Both backends are covered by automated integration tests and browser-level end-to-end tests.
 
 ## Table of contents
 
@@ -28,7 +28,7 @@ The project ships with a complete, self-contained sample dataset and a **dual da
 
 ## Screenshots
 
-All screenshots below were captured automatically from the running application by [`scripts/capture-readme-screenshots.mjs`](scripts/capture-readme-screenshots.mjs) (`npm run screenshots`). The first five use the default **mock** data source; the last one is the identical page served from the **SQLite/Prisma** data source.
+All screenshots below were captured automatically from the running application by [`scripts/capture-readme-screenshots.mjs`](scripts/capture-readme-screenshots.mjs) (`npm run screenshots`). The first five use the default **mock** data source; the last one is the identical page served from the **PostgreSQL/Prisma** data source.
 
 **Member page** — welcome card (member name + current store) and the first page of Alice's offer grid at her default store (*Sucursal Centro*, 10 of her 23 offers):
 
@@ -54,9 +54,9 @@ All screenshots below were captured automatically from the running application b
 
 ![Responsive mobile layout](docs/screenshots/06-mobile-responsive.png)
 
-**Prisma/SQLite mode** — the exact same member page served with `DATA_SOURCE=prisma` from a seeded SQLite database; the UI is identical because both data backends implement one shared contract:
+**Prisma/PostgreSQL mode** — the exact same member page served with `DATA_SOURCE=prisma` from a seeded PostgreSQL database; the UI is identical because both data backends implement one shared contract:
 
-![Same page served from the SQLite database (Prisma ORM)](docs/screenshots/07-prisma-sqlite.png)
+![Same page served from the PostgreSQL database (Prisma ORM)](docs/screenshots/07-prisma-sqlite.png)
 
 ## Tech stack
 
@@ -67,7 +67,7 @@ All screenshots below were captured automatically from the running application b
 | UI framework | **React 19** (`@astrojs/react` v4) | Interactive "islands" (top bar, welcome card, product grid, bottom bar) inside otherwise-static pages |
 | Component library | **React Bootstrap 5** (+ `astro-bootstrap`, `@popperjs/core`) | Responsive layout, cards, navbar, dropdown, form, pagination, badges |
 | Client state | **nanostores** (+ `@nanostores/react`) | Tiny observable stores shared between the React islands (current store, selected products, filter, pagination) |
-| ORM / database | **Prisma 6** with **SQLite** | `DATA_SOURCE=prisma` mode: relational storage for the catalog |
+| ORM / database | **Prisma 6** with **PostgreSQL** | `DATA_SOURCE=prisma` mode: relational storage for the catalog |
 | Mock data | Plain **JSON** files + a small loader module | `DATA_SOURCE=mock` mode (default): the app runs with no database |
 | Tests | **node:test** (integration) + **Playwright** (E2E, HTML report with screenshots & traces) | Automated verification of both data backends and the rendered UI |
 | Styling | **Sass** (Astro CSS), Bootstrap CSS | Page theming |
@@ -87,7 +87,7 @@ Express (server.js)                                   ┌───────�
         3. hand `locals` to the Astro SSR handler     │   ┌─────┴──────┐              │
   ▼                                                   │   ▼            ▼              │
 Astro (dist/server/entry.mjs)  ── renders ──►         │ mockData.js  prismaData.js  │
-  Layout + [id].astro → full HTML page with           │ (JSON files) (SQLite/Prisma) │
+  Layout + [id].astro → full HTML page with         │ (JSON files) (PostgreSQL/Prisma) │
   React islands + serialized props                    └──────────────────────────────┘
   ▼
 Browser: islands hydrate (client:load)
@@ -99,7 +99,7 @@ Browser: islands hydrate (client:load)
 Key design decisions:
 
 1. **Express is the only real server.** Astro's node adapter produces `dist/server/entry.mjs` (an SSR request handler) and `dist/client/` (static assets). `server.js` mounts the static assets and wraps the Astro handler in one middleware that, for `GET /memberID/<digits>`, first fetches the member's data and passes it to Astro as `Astro.locals`.
-2. **One data contract, two interchangeable backends.** `lib/data/index.js` exposes five functions — `findOffers`, `findMember`, `findLocations`, `findProductDetails`, `findProductImages` — and delegates to either `mockData.js` (reads `mock-data/*.json`) or `prismaData.js` (queries SQLite through Prisma), selected by the `DATA_SOURCE` environment variable (`mock` is the default). The Astro page and all React components are data-source agnostic; the integration tests assert the two backends return identical, well-formed results.
+2. **One data contract, two interchangeable backends.** `lib/data/index.js` exposes five functions — `findOffers`, `findMember`, `findLocations`, `findProductDetails`, `findProductImages` — and delegates to either `mockData.js` (reads `mock-data/*.json`) or `prismaData.js` (queries PostgreSQL through Prisma), selected by the `DATA_SOURCE` environment variable (`mock` is the default). The Astro page and all React components are data-source agnostic; the integration tests assert the two backends return identical, well-formed results.
 3. **React islands, not a SPA.** Each interactive region (TopBar, welcome card, product grid, bottom bar) is a separate Astro island that hydrates with its own React root. The islands share state through **nanostores** (a single shared module instance): the TopBar writes the selected store / filtered products / current page when the user interacts, and the grid, bottom bar and welcome card subscribe and re-render.
 4. **Everything the page needs is in the HTML.** Because the member's offers, member info, stores, product details and image URLs are embedded as island `props` in the server-rendered HTML, the first paint needs zero additional requests for data, and no internal JSON API is exposed.
 5. **Deterministic hydration.** Server and client first renders are kept byte-compatible (store-derived values are computed from props during SSR/hydration and sync from the shared stores only after mount), so React 19 hydration never mismatches. A small `patch-package` patch for `@astrojs/react` (see [Operations notes](#operations-notes)) removes a duplicate `root.render()` call that would otherwise break this.
@@ -108,7 +108,7 @@ Key design decisions:
 
 ```
 ├── server.js                  Express entry point: static assets + SSR middleware + data fetching
-├── schema.prisma              Prisma schema — 5 models, SQLite datasource (env DATABASE_URL)
+├── schema.prisma              Prisma schema — 5 models, PostgreSQL datasource (env DATABASE_URL)
 ├── astro.config.mjs           Astro build config (react + node adapters, server mode, output dir)
 ├── tsconfig.json              TypeScript config for Astro + React
 ├── package.json               Scripts, dependencies, Prisma seed config
@@ -118,12 +118,12 @@ Key design decisions:
 ├── LICENSE                    MIT (full text) — the license of this project
 │
 ├── prisma/
-│   └── seed.js                Seeds SQLite from mock-data/*.json (deleteMany + createMany per table)
+│   └── seed.js                Seeds PostgreSQL from mock-data/*.json (deleteMany + createMany per table)
 │
 ├── lib/data/
 │   ├── index.js               Data backend facade (DATA_SOURCE=mock|prisma)
 │   ├── mockData.js            Mock backend: reads/queries mock-data/*.json
-│   └── prismaData.js          Prisma backend: same 5 functions, backed by SQLite
+│   └── prismaData.js          Prisma backend: same 5 functions, backed by PostgreSQL
 │
 ├── mock-data/                 Self-contained sample dataset (also used to seed the DB)
 │   ├── members.json           3 member cards
@@ -162,7 +162,7 @@ Key design decisions:
 ├── tests/
 │   ├── integration/           node:test suite (31 tests) — no browser needed
 │   │   ├── mockData.test.js       mock backend: shapes, filtering, edge cases
-│   │   ├── prismaData.test.js     Prisma/SQLite backend against a temp seeded DB
+│   │   ├── prismaData.test.js     Prisma/PostgreSQL backend against a seeded test DB
 │   │   └── server.test.js         live HTTP tests against mock- and prisma-mode server instances
 │   └── e2e/
 │       └── member-offers.spec.ts  6 Playwright tests against the real rendered page
@@ -178,7 +178,7 @@ Build output (git-ignored): `dist/client/` (static assets) and `dist/server/entr
 
 ## Data model
 
-`schema.prisma` keeps only the five models needed to render the catalog (SQLite provider, `url = env("DATABASE_URL")`):
+`schema.prisma` keeps only the five models needed to render the catalog (PostgreSQL provider, `url = env("DATABASE_URL")`):
 
 | Model | Primary key | Fields | Meaning |
 |---|---|---|---|
@@ -192,7 +192,7 @@ The column names mirror the original enterprise (SQL Server) schema so the simpl
 
 ## Sample dataset
 
-The sample data (in `mock-data/`, and identically seedable into SQLite via `npm run db:seed`) contains:
+The sample data (in `mock-data/`, and identically seedable into PostgreSQL via `npm run db:seed`) contains:
 
 | Entity | Count | Contents |
 |---|---|---|
@@ -218,22 +218,22 @@ PORT_DEV=4100
 # Port used by `npm start` (production). Default: 8080
 PORT_PROD=8080
 
-# Data backend: "mock" (JSON sample data, no database — default) or "prisma" (SQLite)
+# Data backend: "mock" (JSON sample data, no database — default) or "prisma" (PostgreSQL)
 DATA_SOURCE=mock
 
-# Required for DATA_SOURCE=prisma — SQLite database location
-DATABASE_URL="file:./dev.db"
+# Required for DATA_SOURCE=prisma — PostgreSQL connection URL (the database must exist)
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/offers_members?schema=public"
 ```
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
 | `PORT_DEV` | no | `4100` | Listen port in development mode (`NODE_ENV=development`) |
 | `PORT_PROD` | no | `8080` | Listen port in production mode (`NODE_ENV=production`) |
-| `DATA_SOURCE` | no | `mock` | `mock` = JSON files, no database · `prisma` = SQLite via Prisma |
-| `DATABASE_URL` | only for `prisma` | — | SQLite file URL, e.g. `file:./dev.db` |
+| `DATA_SOURCE` | no | `mock` | `mock` = JSON files, no database · `prisma` = PostgreSQL via Prisma |
+| `DATABASE_URL` | only for `prisma` | — | PostgreSQL connection URL, e.g. `postgresql://postgres:postgres@localhost:5432/offers_members?schema=public` |
 | `MOCK_DATA_DIR` | no | `<cwd>/mock-data` | Directory of the JSON files (used by the seed script and tests) |
 
-> The legacy SQL Server variables (`SQL_HOST`, `SQL_PORT`, …) from the original enterprise schema are no longer used: the schema targets SQLite and connects through `DATABASE_URL`.
+> The legacy SQL Server variables (`SQL_HOST`, `SQL_PORT`, …) from the original enterprise schema are no longer used: the schema targets PostgreSQL and connects through `DATABASE_URL`.
 
 ## Getting started
 
@@ -243,7 +243,7 @@ DATABASE_URL="file:./dev.db"
 - **npm** (bundled with Node)
 - For the browser E2E tests only: the Playwright Chromium browser — `npx playwright install chromium` (plus OS dependencies, `npx playwright install-deps chromium`, on Linux)
 
-No database is required for the default mock mode; the Prisma/SQLite mode needs nothing beyond the bundled npm packages (SQLite is an embedded database — no server to install).
+No database is required for the default mock mode; the Prisma/PostgreSQL mode needs a running PostgreSQL server (e.g. the OS package or a Docker container) reachable via `DATABASE_URL`.
 
 ### Installation
 
@@ -268,14 +268,16 @@ Then open, e.g.:
 - `http://127.0.0.1:4100/memberID/5550003` — Marta (4 offers at Sucursal Norte)
 - `http://127.0.0.1:4100/memberID/9999999` — unknown card → 404 page
 
-### Run — Prisma/SQLite mode
+### Run — Prisma/PostgreSQL mode
 
 ```bash
-echo 'DATABASE_URL="file:./dev.db"' >> .env
-echo 'DATA_SOURCE=prisma'          >> .env
-npx prisma db push                  # creates dev.db from schema.prisma
+# one-time: create the database (or use Docker with -e POSTGRES_DB=offers_members)
+sudo -u postgres createdb offers_members
+echo 'DATABASE_URL="postgresql://postgres:postgres@localhost:5432/offers_members?schema=public"' >> .env
+echo 'DATA_SOURCE=prisma' >> .env
+npx prisma db push                  # creates the 5 tables in the PostgreSQL database
 npm run db:seed                     # loads mock-data/*.json into the 5 tables
-npm start                           # now serves the same catalog from SQLite
+npm start                           # now serves the same catalog from PostgreSQL
 ```
 
 The startup log prints the active backend: `Server is running on port 8080 (DATA_SOURCE=prisma)`. Switching back to mock mode is just `DATA_SOURCE=mock` (or removing the variable) — no code changes.
@@ -291,7 +293,7 @@ Plain `node:test` (no test framework dependency), no browser, fast:
 | File | What it verifies |
 |---|---|
 | `tests/integration/mockData.test.js` | The mock backend: every function's result shape, content, filtering by store/search and edge cases (unknown member, inactive product excluded, image fallback data) |
-| `tests/integration/prismaData.test.js` | The Prisma backend against a **temporary SQLite database** created and seeded on the fly — the same contract, plus **backend parity**: mock and Prisma results compared field-by-field |
+| `tests/integration/prismaData.test.js` | The Prisma backend against a **test PostgreSQL database** pushed and seeded on the fly — the same contract, plus **backend parity**: mock and Prisma results compared field-by-field |
 | `tests/integration/server.test.js` | The real HTTP server started as child processes in **both modes** (mock on one port, prisma on another): status codes, HTML content, island props, 404 handling, static asset serving |
 
 ### End-to-end tests — `npm run test:e2e` (6 tests)
@@ -319,7 +321,7 @@ Artifacts live in `playwright-report/` (HTML report) and `test-results/` (per-te
 npm run screenshots
 ```
 
-Runs `scripts/capture-readme-screenshots.mjs`: builds the app if needed, starts the app in mock mode (and a second instance in Prisma mode against a throwaway seeded SQLite DB that is deleted afterwards), drives the seven showcased views with Playwright and writes them to `docs/screenshots/` (the images embedded above).
+Runs `scripts/capture-readme-screenshots.mjs`: builds the app if needed, starts the app in mock mode (and a second instance in Prisma mode against a throwaway seeded PostgreSQL test database), drives the seven showcased views with Playwright and writes them to `docs/screenshots/` (the images embedded above).
 
 ## npm scripts
 
@@ -328,7 +330,7 @@ Runs `scripts/capture-readme-screenshots.mjs`: builds the app if needed, starts 
 | `npm test` | `cross-env NODE_ENV=development nodemon server.js` | Dev server (nodemon, auto-restart) on `PORT_DEV` (default 4100) |
 | `npm start` | `cross-env NODE_ENV=production node server.js` | Production server on `PORT_PROD` (default 8080) |
 | `npm run build` | `astro --config astro.config.mjs build` | Compiles pages/islands/assets into `dist/` — run after any template or component change |
-| `npm run db:push` | `prisma db push` | Creates/updates the SQLite database from `schema.prisma` |
+| `npm run db:push` | `prisma db push` | Creates/updates the PostgreSQL database from `schema.prisma` |
 | `npm run db:seed` | `node prisma/seed.js` | Seeds the database from `mock-data/*.json` |
 | `npm run test:integration` | `node --test tests/integration/` | 31 integration tests (data layers + live HTTP) |
 | `npm run test:e2e` | `playwright test` | 6 browser E2E tests (+ HTML report, screenshots, traces) |
