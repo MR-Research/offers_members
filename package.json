@@ -1,7 +1,7 @@
 {
-  "name": "ia_platform",
+  "name": "offers_members",
   "version": "1.0.0",
-  "description": "Plataforma de IA y AD",
+  "description": "Plataforma de ofertas para miembros de una cadena de supermercados",
   "main": "server.js",
   "type": "module",
   "scripts": {
